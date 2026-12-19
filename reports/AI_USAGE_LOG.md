@@ -1,0 +1,48 @@
+# AI USAGE LOG — SaltWatch UZ
+
+Assistant: Claude Code (Anthropic, model Claude Opus 5.5). The student supplied the full project
+specification (research questions, datasets, study boxes, windows, indices, protocols, hypotheses).
+
+## Chronological log
+
+**2026-12-19 (session 1, earlier)**
+- Created `.venv` (Python 3.13), installed earthengine-api, geemap, numpy, pandas, scipy,
+  scikit-learn, xgboost, shap, matplotlib, seaborn, folium, rasterio, pytest, joblib; pinned
+  versions in `requirements.txt` and the full lock in `requirements-lock.txt`.
+- Wrote `src/config.py` and `src/indices.py`.
+
+**2026-12-19 (session 2)**
+- Checked the machine: no Earth Engine credentials (`~/.config/earthengine` absent), no
+  `GCP_PROJECT_ID`, no gcloud. Real-data stages therefore cannot run yet.
+- Wrote `src/preflight.py` (live dataset inspection, audit report, clean BLOCKED handling),
+  `src/gee_pipeline.py` (Cloud Score+ masking, scaling before indices, dual-window stack,
+  tiled sampling with retry/backoff/tile splitting, previews), `src/data_checks.py`,
+  `src/train_eval.py` (3 protocols, 4-way ablation, cluster bootstrap CIs, paired tests,
+  fixed hypothesis rules, temporal sensitivity), `src/explain_and_viz.py` (figures 01–06,
+  SHAP with a logged permutation-importance fallback, folium map), `src/reporting.py`, `run_all.py`.
+- Wrote `tests/` (30 tests). All passed on the first run.
+- Issues found and fixed:
+  - scikit-learn FutureWarning (default `average` of `precision_recall_fscore_support` changes in
+    1.12): now passes `average=None` explicitly.
+  - Figure 03 listed feature sets alphabetically; now in hypothesis order.
+  - Figure 01 overview panel was tiny and the Samarkand label overlapped the Syrdarya box.
+  - Salinity coverage counts used different pixel grids (could give coverage > 1); all now use
+    the label's own CRS and scale.
+  - DATASET_AUDIT claimed "queried live" even on a blocked run; wording fixed.
+- Ran `python run_all.py --mode preflight` and `--mode pilot`: both stop with exit code 2 and the
+  exact commands to authenticate. **No real data has been downloaded and no real results exist.**
+- Not done by the AI: pilot and full runs with real data (blocked on authentication).
+
+Synthetic data appears only inside `tests/` and is never written to `outputs/` or `reports/`
+of the project.
+
+## What YOU must write yourself
+
+- [ ] Abstract
+- [ ] Research question and hypotheses in your own words (why H1–H3 matter)
+- [ ] Interpretation of every result (why SWIR did or did not help, why transfer drops or not)
+- [ ] Discussion of limitations and what you would do next (e.g., field EC sampling)
+- [ ] Conclusions and final report prose
+- [ ] Poster text and the conclusions section of the poster
+- [ ] Check each citation against its DOI
+- [ ] Teacher / mentor sign-off, and the RSEF AI-disclosure form if one is required

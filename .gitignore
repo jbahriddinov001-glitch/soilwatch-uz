@@ -1,0 +1,26 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# secrets / credentials - never commit
+.env
+*.env
+credentials*
+*credentials*.json
+service-account*.json
+*.pem
+*.key
+.config/
+earthengine*credentials*
+
+# large / regenerable data
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+outputs/models/*
+!outputs/models/.gitkeep
+*.tif
+*.tiff
