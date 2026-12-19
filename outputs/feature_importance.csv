@@ -1,0 +1,25 @@
+,importance,method
+bare_B12,0.19751921,SHAP TreeExplainer
+bare_NDSI_SWIR,0.1850294,SHAP TreeExplainer
+peak_SI4,0.12235279,SHAP TreeExplainer
+bare_VSSI,0.11332216,SHAP TreeExplainer
+bare_B11,0.10270918,SHAP TreeExplainer
+bare_SI3,0.1011195,SHAP TreeExplainer
+peak_NDSI_SWIR,0.09195187,SHAP TreeExplainer
+peak_VSSI,0.09172704,SHAP TreeExplainer
+bare_SI2,0.08448763,SHAP TreeExplainer
+bare_B8,0.08414248,SHAP TreeExplainer
+peak_SAVI,0.08058355,SHAP TreeExplainer
+peak_SI3,0.07752176,SHAP TreeExplainer
+peak_B8,0.07384536,SHAP TreeExplainer
+peak_B11,0.073444076,SHAP TreeExplainer
+bare_SI4,0.06926523,SHAP TreeExplainer
+bare_SAVI,0.065811746,SHAP TreeExplainer
+peak_NDVI,0.06014956,SHAP TreeExplainer
+bare_NDVI,0.052959833,SHAP TreeExplainer
+peak_B4,0.047783196,SHAP TreeExplainer
+peak_SI1,0.043506358,SHAP TreeExplainer
+peak_B12,0.039665755,SHAP TreeExplainer
+bare_B4,0.038242143,SHAP TreeExplainer
+peak_SI2,0.034493074,SHAP TreeExplainer
+bare_SI1,0.03416996,SHAP TreeExplainer

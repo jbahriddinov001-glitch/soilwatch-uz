@@ -119,31 +119,50 @@ def _band_specs(ee, img) -> dict:
 # Inspections
 # ---------------------------------------------------------------------------
 def inspect_s2(ee) -> dict:
-    uz = _rect(ee, config.UZBEKISTAN_BBOX)
-    col = ee.ImageCollection(config.S2_SR).filterBounds(uz)
-    first = col.sort("system:time_start").first()
-    last = col.sort("system:time_start", False).first()
+    """Band specs plus exact per-window image counts.
+
+    Counting is done client-side from one list of acquisition dates per basin
+    (raw collection and Cloud-Score+-linked collection), instead of one server
+    query per basin/year/window: identical counts, ~20x fewer requests.
+    """
+    region0 = _rect(ee, config.BASINS[config.TRAIN_BASIN])
+    col0 = ee.ImageCollection(config.S2_SR).filterBounds(region0)
+    first = ee.Image(col0.filterDate("2015-06-01", "2018-01-01").sort("system:time_start").first())
     info = get_info(ee.Dictionary({
-        "first_date": first.date().format("YYYY-MM-dd"),
-        "last_date": last.date().format("YYYY-MM-dd"),
+        "first_date": ee.Date(col0.aggregate_min("system:time_start")).format("YYYY-MM-dd"),
+        "last_date": ee.Date(col0.filterDate(
+            dt.date.today().replace(day=1).isoformat(), "2100-01-01")
+            .aggregate_max("system:time_start")).format("YYYY-MM-dd"),
         "first_id": first.id(),
         **_band_specs(ee, first.select(config.OPTICAL_BANDS + ["SCL"])),
     }), "S2 metadata")
+    info["date_range_note"] = (f"dates are for images intersecting the {config.TRAIN_BASIN} box")
 
-    # image counts per basin / window / year: raw and with a linked Cloud Score+ band
     cs = ee.ImageCollection(config.CLOUD_SCORE_PLUS)
+    y0, y1 = min(config.CANDIDATE_YEARS), max(config.CANDIDATE_YEARS)
+    months = ee.Filter.Or(ee.Filter.calendarRange(3, 4, "month"),
+                          ee.Filter.calendarRange(7, 8, "month"))
     counts = {}
     for basin, bbox in config.BASINS.items():
-        region = _rect(ee, bbox)
+        print(f"  [s2] listing acquisitions for {basin} ...", flush=True)
+        c = (ee.ImageCollection(config.S2_SR).filterBounds(_rect(ee, bbox))
+             .filterDate(f"{y0}-01-01", f"{y1 + 1}-01-01").filter(months))
+        linked = c.linkCollection(cs, [config.CS_BAND]).filter(
+            ee.Filter.listContains("system:band_names", config.CS_BAND))
+        got = get_info(ee.Dictionary({"raw": c.aggregate_array("system:time_start"),
+                                      "cs": linked.aggregate_array("system:time_start")}),
+                       f"S2 acquisition dates {basin}")
+        days = {k: [dt.datetime.fromtimestamp(t / 1000, dt.UTC).date() for t in v]
+                for k, v in got.items()}
         for year in config.CANDIDATE_YEARS:
             for win in config.SEASONS:
-                start, end = config.window_dates(year, win)
-                c = ee.ImageCollection(config.S2_SR).filterBounds(region).filterDate(start, end)
-                linked = c.linkCollection(cs, [config.CS_BAND]).filter(
-                    ee.Filter.listContains("system:band_names", config.CS_BAND))
-                counts[f"{basin}|{year}|{win}"] = ee.Dictionary(
-                    {"n_images": c.size(), "n_with_cs_plus": linked.size()})
-    info["counts"] = get_info(ee.Dictionary(counts), "S2 per-window image counts")
+                a, b = (dt.date.fromisoformat(d) for d in config.window_dates(year, win))
+                counts[f"{basin}|{year}|{win}"] = {
+                    "n_images": sum(a <= d < b for d in days["raw"]),
+                    "n_with_cs_plus": sum(a <= d < b for d in days["cs"])}
+    info["counts"] = counts
+    info["count_note"] = ("counts are image granules (tiles x dates) intersecting the box; "
+                          "one date can contribute several granules")
     return info
 
 
@@ -219,15 +238,25 @@ def inspect_salinity(ee) -> dict:
     if not dated:
         raise PreflightBlocked("Could not determine a year for any salinity image",
                                ["Inspect the asset in the Code Editor and set the year manually"])
-    ref = max(dated, key=lambda im: im["year"])
-    img = (ee.Image(config.SALINITY) if asset_type.upper() == "IMAGE"
-           else ee.Image(col.filter(ee.Filter.eq("system:index", ref["id"])).first()))
-    spec = get_info(ee.Dictionary(_band_specs(ee, img)), "salinity band specs")
+    ref_year = max(im["year"] for im in dated)
+    tiles = sorted(im["id"] for im in dated if im["year"] == ref_year)
+    if asset_type.upper() == "IMAGE":
+        img = ee.Image(config.SALINITY)
+        native = img
+    else:
+        # The collection stores each year as several spatial tiles: mosaic every
+        # tile of the chosen year. A mosaic has no native projection, so pixel
+        # counts below use the projection of one source tile (all tiles share it).
+        ycol = col.filter(ee.Filter.inList("system:index", tiles))
+        native = ee.Image(ycol.first())
+        img = ycol.mosaic()
+    spec = get_info(ee.Dictionary(_band_specs(ee, native)), "salinity band specs")
     band = spec["bands"][0]["band"]
     if len(spec["bands"]) > 1:
         info["band_note"] = (f"Image has {len(spec['bands'])} bands; using the first "
                              f"({band!r}). All: {[b['band'] for b in spec['bands']]}")
-    info.update({"selected_image_id": ref["id"], "selected_year": ref["year"],
+    info.update({"selected_year": ref_year, "selected_tiles": tiles,
+                 "selected_image_id": f"mosaic of {len(tiles)} tile(s) for {ref_year}",
                  "band": band, "band_specs": spec})
 
     # Per-basin value distribution and real non-null coverage.
@@ -236,7 +265,7 @@ def inspect_salinity(ee) -> dict:
     for basin, bbox in config.BASINS.items():
         region = _rect(ee, bbox)
         b = img.select(band)
-        grid = dict(crs=b.projection(), scale=native_scale, maxPixels=1e9)
+        grid = dict(crs=native.select(band).projection(), scale=native_scale, maxPixels=1e9)
         per_basin[basin] = ee.Dictionary({
             "hist": b.reduceRegion(ee.Reducer.frequencyHistogram(), region, **grid).get(band),
             "stats": b.reduceRegion(ee.Reducer.minMax().combine(ee.Reducer.mean(), "", True)

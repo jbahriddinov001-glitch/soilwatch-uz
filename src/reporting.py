@@ -120,7 +120,9 @@ def fact_sheet(paths: Paths) -> str:
             L.append(f"| {m} | " + " | ".join(cell(p) for p in (
                 "random_split", "block_cv", "transfer_syrdarya_to_khorezm",
                 "transfer_khorezm_to_syrdarya", "control_samarkand")) + " |")
-        L += ["", f"Cells: {pm} [95% CI].", "", "## Ablation (best model)", "",
+        L += ["", f"Cells: {pm} [95% CI]. `ChanceBaseline` guesses classes at random in the "
+              "training proportions: any model must beat it to show real skill.", "",
+              "## Ablation (best model)", "",
               "| feature set | random split | block CV | Syr→Khz | Khz→Syr |", "|---|---|---|---|---|"]
         b = t[t.model == s["best_model"]]
         for fs, d in b.groupby("feature_set", sort=False):

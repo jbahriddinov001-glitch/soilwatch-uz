@@ -33,6 +33,23 @@ specification (research questions, datasets, study boxes, windows, indices, prot
   exact commands to authenticate. **No real data has been downloaded and no real results exist.**
 - Not done by the AI: pilot and full runs with real data (blocked on authentication).
 
+**2026-12-19 (session 3: connecting real data)**
+- Signed the user's Google account in to Earth Engine (`earthengine authenticate`, the user
+  approved the sign-in in their browser). Enabled the Earth Engine API on project `saltwatch-uz`
+  and, at the user's request, filled in the noncommercial (Community tier, no billing)
+  registration form in their browser, using the school name the user gave.
+- Bug: preflight timed out (>15 min) because it sent 60 separate image-count queries. Fixed by
+  fetching acquisition dates once per basin and counting locally (now ~1 min, same counts).
+- Bug: the salinity collection stores each year as 15 spatial tiles; the code read only one tile
+  (outside Uzbekistan), so coverage was 0 in all basins. Fixed by mosaicking all tiles of the
+  chosen year and counting on the native 250 m grid. The three bogus "low coverage" warnings were
+  deleted from the fallback log because they came from this bug, not from the data.
+- Ran pilot (100 points/basin) and full (3000 points/basin) with real data: both exit 0.
+- Added a chance baseline (random guesses in the training class proportions) to every protocol,
+  because macro-F1 values near 0.3 cannot be judged without one. It is never chosen as the best
+  model and changed no other result.
+- Figure 01 panel titles were cut off; shortened.
+
 Synthetic data appears only inside `tests/` and is never written to `outputs/` or `reports/`
 of the project.
 

@@ -89,8 +89,8 @@ def salinity_label(ee, specs: dict):
     if sal["asset_type"].upper() == "IMAGE":
         img = ee.Image(config.SALINITY)
     else:
-        img = ee.Image(ee.ImageCollection(config.SALINITY)
-                       .filter(ee.Filter.eq("system:index", sal["selected_image_id"])).first())
+        img = (ee.ImageCollection(config.SALINITY)
+               .filter(ee.Filter.inList("system:index", sal["selected_tiles"])).mosaic())
     lab = img.select(sal["band"]).rename("target")
     return lab.toInt() if sal["target_kind"] == "classification" else lab.toFloat()
 

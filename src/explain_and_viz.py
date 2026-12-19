@@ -62,7 +62,7 @@ def fig_study_areas(df, paths, previews):
             ax = fig.add_subplot(gs[r, c + 1])
             w, s, e, n = config.BASINS[b]
             pv = (previews or {}).get("layers", {}).get(f"{b}|{col}")
-            src = "EE composite"
+            src = "EE"
             if pv and (paths.root / pv["png"]).exists():
                 ax.imshow(plt.imread(paths.root / pv["png"]), extent=[w, e, s, n])
                 sm = plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(pv["min"], pv["max"]))
@@ -70,7 +70,7 @@ def fig_study_areas(df, paths, previews):
                 sub = df[df.basin == b]
                 sm = ax.scatter(sub.longitude, sub.latitude, c=sub[col], s=4, cmap=cmap)
                 ax.set_xlim(w, e); ax.set_ylim(s, n)
-                src = "sample points"
+                src = "points"
             fig.colorbar(sm, ax=ax, fraction=0.046, pad=0.02).set_label(lab, fontsize=7)
             ax.set_title(f"{b.capitalize()} — {col} ({src})", fontsize=9)
             ax.tick_params(labelsize=7)

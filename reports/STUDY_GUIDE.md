@@ -43,31 +43,31 @@ A: Agreement between Sentinel-2 features and the Ivushkin et al. (2019) salinity
 
 **Q2. How much did the random split inflate your score?**
 
-A: Random split (not computed yet — run the pipeline) vs spatial block CV (not computed yet — run the pipeline) ((best model not chosen yet), Full features). H3 verdict: not computed yet.
+A: Random split 0.332 [95% CI 0.294–0.372] vs spatial block CV 0.343 [95% CI 0.307–0.379] (LogisticRegression, Full features). H3 verdict: partially supported.
 
 **Q3. Does the model transfer to a new basin?**
 
-A: Syrdarya→Khorezm (not computed yet — run the pipeline); Khorezm→Syrdarya (not computed yet — run the pipeline).
+A: Syrdarya→Khorezm 0.314 [95% CI 0.297–0.330]; Khorezm→Syrdarya 0.220 [95% CI 0.200–0.242].
 
 **Q4. Did SWIR bands help (H1)?**
 
-A: Visible+NIR only: (not computed yet — run the pipeline); Full: (not computed yet — run the pipeline). Verdict: not computed yet (paired difference {}).
+A: Visible+NIR only: 0.287 [95% CI 0.257–0.316]; Full: 0.343 [95% CI 0.307–0.379]. Verdict: supported (paired difference {"diff": 0.055973488440050345, "ci_low": 0.03124117363254913, "ci_high": 0.08180273732812586, "p_bootstrap": 0.0, "n_boot_valid": 1000, "n_groups": 70, "wilcoxon_folds_p": 0.0625, "wilcoxon_note": "5 folds: very low power, supplementary only"}).
 
 **Q5. Why two seasons (H2)?**
 
-A: Bare-soil only (not computed yet — run the pipeline), peak-canopy only (not computed yet — run the pipeline), both (not computed yet — run the pipeline). Verdict: not computed yet.
+A: Bare-soil only 0.314 [95% CI 0.275–0.350], peak-canopy only 0.281 [95% CI 0.254–0.309], both 0.343 [95% CI 0.307–0.379]. Verdict: supported.
 
 **Q6. The salinity map is from before Sentinel-2. Isn't that a problem?**
 
-A: Yes. The sensitivity run re-extracts the same points with recent imagery: (not computed yet).
+A: Yes. The sensitivity run re-extracts the same points with recent imagery: 0.343 vs 0.329 (macro_f1).
 
 **Q7. Which features mattered most?**
 
-A: SHAP on (best model not chosen yet): top features (not computed yet); share by window (not computed yet).
+A: SHAP TreeExplainer on XGBoost: top features ['bare_B12', 'bare_NDSI_SWIR', 'peak_SI4', 'bare_VSSI', 'bare_B11']; share by window {'bare': 1.1287784576416016, 'peak': 0.8370243906974792}.
 
 **Q8. Where does the model fail?**
 
-A: See figure 06 and `outputs/error_analysis_medians.csv`: median spectral values of correct, over-predicted and under-predicted points. (not computed yet)
+A: See figure 06 and `outputs/error_analysis_medians.csv`: median spectral values of correct, over-predicted and under-predicted points. Medians: [{"protocol": "block_cv", "error": "correct", "bare_SI1": 0.1969, "bare_NDVI": 0.1402, "bare_NDSI_SWIR": 0.0949, "bare_B11": 0.2358, "peak_NDVI": 0.4409, "peak_SI3": 0.1041}, {"protocol": "block_cv", "error": "over", "bare_SI1": 0.2073, "bare_NDVI": 0.1309, "bare_NDSI_SWIR": 0.1161, "bare_B11": 0.2366, "peak_NDVI": 0.4515, "peak_SI3": 0.1028}, {"protocol": "block_cv", "error": "under", "bare_SI1": 0.18, "bare_NDVI": 0.1824, "bare_NDSI_SWIR": 0.1061, "bare_B11": 0.2293, "peak_NDVI": 0.4441, "peak_SI3": 0.1023}, {"protocol": "transfer_syrdarya_to_khorezm", "error": "correct", "bare_SI1": 0.2137, "bare_NDVI": 0.1309, "bare_NDSI_SWIR": 0.0821, "bare_B11": 0.2446, "peak_NDVI": 0.3379, "peak_SI3": 0.108}] …
 
 **Q9. Why did you sample at 20 m when the label is much coarser?**
 

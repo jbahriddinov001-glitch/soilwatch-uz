@@ -24,6 +24,7 @@ def test_classification_end_to_end(tmp_paths):
     s = train_eval.run(clean, tmp_paths, "classification", mode="smoke", n_boot=30, fast=True)
     assert set(s["hypotheses"]) == {"H1", "H2", "H3"}
     assert s["best_model"] in ("LogisticRegression", "RandomForest", "XGBoost")
+    assert set(s["chance_baseline"]) >= {"random_split", "block_cv"}
     out = explain_and_viz.run(clean, tmp_paths, fast=True)
     assert out["explainability"]["top10"]
     reporting.write_reports(tmp_paths)
@@ -54,7 +55,7 @@ def test_regression_path(tmp_paths):
     clean, _ = data_checks.run_checks(df, tmp_paths, task="regression", label="smoke_reg")
     s = train_eval.run(clean, tmp_paths, "regression", mode="smoke", n_boot=20, fast=True)
     assert s["primary_metric"] == "r2"
-    assert {"Ridge", "PLSR", "RandomForest", "XGBoost"} == set(pd.read_csv(
+    assert {"ChanceBaseline", "Ridge", "PLSR", "RandomForest", "XGBoost"} == set(pd.read_csv(
         tmp_paths.outputs / "ablation_table.csv").model)
 
 

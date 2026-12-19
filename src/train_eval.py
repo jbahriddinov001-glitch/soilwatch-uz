@@ -24,6 +24,7 @@ import pandas as pd
 from scipy import stats
 from sklearn.base import BaseEstimator, ClassifierMixin, RegressorMixin, clone
 from sklearn.cross_decomposition import PLSRegression
+from sklearn.dummy import DummyClassifier, DummyRegressor
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import (accuracy_score, cohen_kappa_score, confusion_matrix, f1_score,
@@ -38,6 +39,7 @@ from . import config
 from .config import Paths
 
 CLS, REG = "classification", "regression"
+BASELINE = "ChanceBaseline"   # reference only: never selected as the best model
 FULL = "Dual-Window + SWIR (Full)"
 VISNIR = "Visible+NIR Only"
 BARE = "Bare-Soil Window Only"
@@ -88,6 +90,8 @@ def make_models(task: str, n_features: int, fast: bool = False) -> dict:
     seed = config.SEED
     if task == CLS:
         return {
+            BASELINE: LabelEncodedClassifier(DummyClassifier(strategy="stratified",
+                                                             random_state=seed)),
             "LogisticRegression": LabelEncodedClassifier(make_pipeline(
                 StandardScaler(), LogisticRegression(max_iter=3000, class_weight="balanced",
                                                      random_state=seed))),
@@ -100,6 +104,7 @@ def make_models(task: str, n_features: int, fast: bool = False) -> dict:
                 verbosity=0)),
         }
     return {
+        BASELINE: DummyRegressor(strategy="mean"),
         "Ridge": make_pipeline(StandardScaler(), Ridge(alpha=1.0)),
         "PLSR": RavelRegressor(make_pipeline(StandardScaler(),
                                              PLSRegression(n_components=min(5, n_features)))),
@@ -331,7 +336,8 @@ def run(df: pd.DataFrame, paths: Paths, task: str, mode: str = "unknown",
 
     table = pd.DataFrame(rows)
     # ---- best model: highest block-CV primary metric on the Full feature set
-    full_blk = table[(table.feature_set == FULL) & (table.protocol == "block_cv")]
+    full_blk = table[(table.feature_set == FULL) & (table.protocol == "block_cv")
+                     & (table.model != BASELINE)]
     best = full_blk.sort_values(pm, ascending=False).iloc[0]["model"]
     print(f"[train] best model by block-CV {pm} (Full set): {best}")
 
@@ -444,7 +450,11 @@ def run(df: pd.DataFrame, paths: Paths, task: str, mode: str = "unknown",
                                 for b, d in df.groupby("basin")} if task == CLS else None,
         "feature_sets": fsets,
         "best_model": best,
-        "best_model_selection": f"highest block-CV {pm} on the Full feature set",
+        "best_model_selection": f"highest block-CV {pm} on the Full feature set "
+                                f"({BASELINE} excluded: it is the chance reference)",
+        "chance_baseline": {p: float(table[(table.feature_set == FULL) & (table.model == BASELINE)
+                                           & (table.protocol == p)][pm].iloc[0])
+                            for p in table.protocol.unique()},
         "n_bootstrap": n_boot,
         "results": json.loads(table.to_json(orient="records")),
         "best_model_details": {proto: details[(FULL, best, proto)] for proto in

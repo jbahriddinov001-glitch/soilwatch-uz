@@ -1,0 +1,7 @@
+protocol,error,bare_SI1,bare_NDVI,bare_NDSI_SWIR,bare_B11,peak_NDVI,peak_SI3
+block_cv,correct,0.1969,0.1402,0.0949,0.2358,0.4409,0.1041
+block_cv,over,0.2073,0.1309,0.1161,0.2366,0.4515,0.1028
+block_cv,under,0.18,0.1824,0.1061,0.2293,0.4441,0.1023
+transfer_syrdarya_to_khorezm,correct,0.2137,0.1309,0.0821,0.2446,0.3379,0.108
+transfer_syrdarya_to_khorezm,over,0.2144,0.1572,0.0904,0.2537,0.3753,0.0998
+transfer_syrdarya_to_khorezm,under,0.2044,0.0962,0.0813,0.216,0.4352,0.1001
