@@ -147,8 +147,19 @@ def _fc_to_rows(fc_info: dict) -> list[dict]:
     return rows
 
 
+def country_geometry(ee):
+    """Full-resolution Uzbekistan polygon (LSIB), used to clip sampling regions."""
+    return (ee.FeatureCollection(config.COUNTRY_ASSET)
+            .filter(ee.Filter.eq("country_na", config.COUNTRY_NAME)).geometry())
+
+
+def _region(ee, bbox):
+    r = _rect(ee, bbox)
+    return r.intersection(country_geometry(ee), maxError=10) if config.CLIP_TO_COUNTRY else r
+
+
 def _sample_tile(ee, image, bbox, n: int, seed: int, depth: int = 0) -> list[dict]:
-    region = _rect(ee, bbox)
+    region = _region(ee, bbox)
 
     def go():
         fc = image.sample(region=region, scale=config.EXPORT_SCALE_M, numPixels=n * 6,
@@ -173,10 +184,24 @@ def sample_basin(ee, specs: dict, basin: str, n_points: int, year: int, seed: in
     bbox = config.BASINS[basin]
     image = feature_stack(ee, _rect(ee, bbox), year).addBands(salinity_label(ee, specs))
     tiles = _split_bbox(bbox)
-    per_tile = -(-n_points // len(tiles))
+    if config.CLIP_TO_COUNTRY:
+        # allocate points by the Uzbek share of each tile, so density stays uniform
+        areas = with_retry(lambda: ee.List([_region(ee, t).area(10) for t in tiles]).getInfo(),
+                           f"{basin} tile areas")
+        full = with_retry(lambda: _rect(ee, bbox).area(10).getInfo(), f"{basin} box area")
+        share = sum(areas) / full
+        if share < 0.999:
+            config.log_fallback(paths, "sampling",
+                                f"{basin}: only {share:.1%} of the box is inside {config.COUNTRY_NAME}; "
+                                "sampling is restricted to that part")
+        keep = [(t, a) for t, a in zip(tiles, areas) if a > 0]
+        quotas = [max(1, round(n_points * a / sum(areas))) for _, a in keep]
+        tiles = [t for t, _ in keep]
+    else:
+        quotas = [-(-n_points // len(tiles))] * len(tiles)
     rows = []
-    for i, tile in enumerate(tiles):
-        got = _sample_tile(ee, image, tile, per_tile, seed + i)
+    for i, (tile, quota) in enumerate(zip(tiles, quotas)):
+        got = _sample_tile(ee, image, tile, quota, seed + i)
         print(f"  [{basin}] tile {i + 1}/{len(tiles)}: {len(got)} valid points", flush=True)
         rows += got
     df = pd.DataFrame(rows)
@@ -281,6 +306,9 @@ def run(mode: str, specs: dict, paths: Paths | None = None) -> dict[str, Path]:
     else:
         config.log_fallback(paths, "sampling", "no sensitivity year available; recent-year check skipped")
 
+    from . import boundaries
+    if boundaries.load(paths)[0] is None:
+        boundaries.fetch(paths)
     print("[gee] exporting previews ...", flush=True)
     export_previews(ee, year, paths)
     return out

@@ -91,6 +91,12 @@ INDEX_NAMES = ["NDVI", "SAVI", "NDSI_SWIR", "SI1", "SI2", "SI3", "SI4", "VSSI"]
 SWIR_FEATURES = {"B11", "B12", "NDSI_SWIR"}
 SEASONS = ["bare", "peak"]
 
+# Restrict sampling to Uzbek territory. The Syrdarya box crosses the Kazakhstan border:
+# before this was added, 562/3000 (18.7%) of its points fell in Kazakhstan.
+COUNTRY_ASSET = "USDOS/LSIB_SIMPLE/2017"
+COUNTRY_NAME = "Uzbekistan"
+CLIP_TO_COUNTRY = True
+
 PILOT_POINTS_PER_BASIN = 100
 FULL_POINTS_PER_BASIN = 3000
 
@@ -167,7 +173,14 @@ def log_fallback(paths: Paths, stage: str, message: str) -> None:
 def read_fallbacks(paths: Paths) -> list[dict]:
     if not paths.fallbacks.exists():
         return []
-    return [json.loads(l) for l in paths.fallbacks.read_text().splitlines() if l.strip()]
+    seen, out = set(), []
+    for line in paths.fallbacks.read_text().splitlines():
+        if line.strip():
+            f = json.loads(line)
+            if (f["stage"], f["message"]) not in seen:      # re-runs log the same event again
+                seen.add((f["stage"], f["message"]))
+                out.append(f)
+    return out
 
 
 # ---------------------------------------------------------------------------

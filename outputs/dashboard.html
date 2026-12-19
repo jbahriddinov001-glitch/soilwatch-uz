@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>SaltWatch UZ — results dashboard</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7fa;--card:#ffffff;--text:#191919;--text2:#5f6368;--line:#e6e8eb;
+ --accent:#257de0;--good-bg:#e3f4e6;--good:#0a6b1d;--warn-bg:#fff3d6;--warn:#8a5a00;--bad-bg:#fde4e4;--bad:#a31b1c;
+ --hero1:#0e3d7e;--hero2:#257de0}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111418;--card:#1b1f24;--text:#efefef;--text2:#a5abb2;
+ --line:#2c3238;--accent:#338ced;--good-bg:#12321a;--good:#7fd48d;--warn-bg:#3a2d0c;--warn:#f2c25c;--bad-bg:#3d1515;--bad:#f08a8a;
+ --hero1:#0b2c5c;--hero2:#1757ac}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);
+ font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(120deg,var(--hero1),var(--hero2));color:#fff;padding:42px 0 36px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero h1{margin:0;font-size:38px;letter-spacing:.3px}.hero p{margin:6px 0 0;opacity:.9;font-size:17px;max-width:800px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;overflow:auto}nav a{color:var(--text2);text-decoration:none;padding:12px 0;font-size:14px;white-space:nowrap}
+nav a:hover{color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.kpi b{display:block;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi span{color:var(--text2);font-size:13px}.kpi small{display:block;color:var(--text2);font-size:12px;margin-top:4px}
+section{margin:34px 0;scroll-margin-top:56px}h2{font-size:22px;margin:0 0 14px}h3{margin:0 0 6px;font-size:16px}
+.callout{border-left:5px solid var(--warn);background:var(--warn-bg);border-radius:10px;padding:14px 18px}
+.callout ul{margin:6px 0 0;padding-left:20px}
+.hyps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.b-good{background:var(--good-bg);color:var(--good)}.b-warn{background:var(--warn-bg);color:var(--warn)}.b-bad{background:var(--bad-bg);color:var(--bad)}
+.muted{color:var(--text2);font-size:13px}
+.map{width:100%;height:680px;border:0;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--text2);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+tr.base td{color:var(--text2);font-style:italic}tr.best td:first-child{font-weight:700}
+td .ci{color:var(--text2);font-size:12px;margin-left:4px}.scroll{overflow:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:16px}
+.figs figure{margin:0}.figs img{width:100%;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.figs figcaption{font-size:13px;color:var(--text2);margin-top:6px}
+ul.clean{margin:0;padding-left:20px}footer{color:var(--text2);font-size:13px;padding:30px 0 50px}
+a{color:var(--accent)}
+</style></head><body>
+<div class="hero"><div class="wrap"><h1>SaltWatch UZ</h1>
+<p>Can two-season Sentinel-2 imagery map soil salinity in Uzbekistan's irrigated farmland — and does a model trained in one basin work in another?</p>
+<div class="chips"><span class="chip">RSEF 2027 · Earth &amp; Environmental Sciences</span>
+<span class="chip">full run · 2026-12-19</span>
+<span class="chip">Labels: global salinity map 2016, 250 m</span>
+<span class="chip">Imagery: Sentinel-2 2018, 20 m</span>
+<span class="chip">Task: classification · metric: macro_f1</span></div></div></div>
+<nav><div class="wrap"><a href="#results">Results</a><a href="#hyp">Hypotheses</a><a href="#map">Map</a>
+<a href="#tables">Tables</a><a href="#figures">Figures</a><a href="#limits">Limitations</a></div></nav>
+<div class="wrap">
+<div class="kpis" id="results"><div class="card kpi"><b>9,000</b><span>real sample points</span><small>3 basins · 189 spatial blocks</small></div><div class="card kpi"><b>0.247</b><span>block-CV macro F1 (RandomForest)</span><small>chance level 0.245</small></div><div class="card kpi"><b>0.217</b><span>transfer Syrdarya → Khorezm</span><small>chance level 0.298</small></div><div class="card kpi"><b>0.184</b><span>transfer Khorezm → Syrdarya</span><small>chance level 0.227</small></div><div class="card kpi"><b>2016 → 2018</b><span>label year → imagery year</span><small>gap 2 years</small></div><div class="card kpi"><b>0.005</b><span>change with 2026 imagery</span><small>95% CI -0.006 to 0.020</small></div></div>
+<section><div class="callout"><b>Read this first — comparisons with random guessing</b><ul><li>Inside Syrdarya (spatial block CV) the best model scores 0.247 [95% CI 0.237–0.342] vs 0.245 for random guessing: <b>the CI includes the chance level</b>, so skill is not clearly shown.</li><li>Transfer Syrdarya → Khorezm: 0.217 vs 0.298 for random guessing — <b>below</b> chance.</li><li>Transfer Khorezm → Syrdarya: 0.184 vs 0.227 for random guessing — <b>below</b> chance.</li><li>Points above class 0 in the reference map: Samarkand 58%, Syrdarya 27%. The reference map does not mark Samarkand as a low-salinity area, so it is a weak negative control.</li></ul></div></section>
+<section id="hyp"><h2>Hypotheses</h2><p class="muted">Verdicts come from rules fixed in <code>src/train_eval.py</code> before any result existed.</p>
+<div class="hyps"><div class="card"><span class="badge b-bad">✖ Not supported</span><h3>H1: Adding SWIR (B11, B12, NDSI_SWIR) improves spatial block-CV macro_f1 over Visible+NIR only</h3><div class="muted">Full − Visible+NIR: -0.001 [95% CI -0.009, 0.007]<br>Rule: supported if paired 95% CI of (Full - VisNIR) &gt; 0; partially if diff &gt; 0</div></div><div class="card"><span class="badge b-warn">◐ Partially supported</span><h3>H2: Dual-window features improve block-CV macro_f1 over either single window</h3><div class="muted">Full − bare-only: 0.002 [-0.010, 0.015] · Full − peak-only: 0.011 [0.001, 0.023]<br>Rule: supported if both paired CIs &gt; 0; partially if one CI &gt; 0 or both diffs &gt; 0</div></div><div class="card"><span class="badge b-warn">◐ Partially supported</span><h3>H3: Random splits inflate accuracy relative to spatial block CV, and cross-basin transfer is lower still</h3><div class="muted">random 0.329 · block CV 0.247 · syrdarya->khorezm 0.217 · khorezm->syrdarya 0.184<br>Rule: supported if random &gt; block-CV CI upper AND every transfer &lt; block-CV CI lower; partially if random &gt; block-CV or mean transfer &lt; block-CV</div></div></div></section>
+<section id="map"><h2>Interactive map</h2><p class="muted">Satellite view of Uzbekistan with every sample point. Use the layer box (top right) to switch between reference class, predicted class and errors. <a href="saltwatch_map.html" target="_blank">Open full screen ↗</a></p>
+<iframe class="map" src="saltwatch_map.html" title="SaltWatch UZ interactive map"></iframe></section>
+<section id="tables"><h2>All models, all protocols (Full feature set)</h2>
+<div class="card scroll"><table><thead><tr><th>Model</th><th>Random 80/20 (leaky)</th><th>Spatial block CV</th><th>Syrdarya → Khorezm</th><th>Khorezm → Syrdarya</th><th>Samarkand control</th></tr></thead><tbody><tr class="base"><td>Random guessing (baseline)</td><td>0.353<span class='ci'>[0.33–0.38]</span></td><td>0.245<span class='ci'>[0.24–0.34]</span></td><td>0.298<span class='ci'>[0.28–0.31]</span></td><td>0.227<span class='ci'>[0.22–0.32]</span></td><td>0.219<span class='ci'>[0.21–0.23]</span></td></tr><tr class=""><td>LogisticRegression</td><td>0.222<span class='ci'>[0.20–0.24]</span></td><td>0.222<span class='ci'>[0.21–0.23]</span></td><td>0.163<span class='ci'>[0.15–0.17]</span></td><td>0.180<span class='ci'>[0.17–0.25]</span></td><td>0.195<span class='ci'>[0.18–0.21]</span></td></tr><tr class="best"><td>RandomForest ★</td><td>0.329<span class='ci'>[0.30–0.36]</span></td><td>0.247<span class='ci'>[0.24–0.34]</span></td><td>0.217<span class='ci'>[0.20–0.24]</span></td><td>0.184<span class='ci'>[0.17–0.26]</span></td><td>0.186<span class='ci'>[0.16–0.21]</span></td></tr><tr class=""><td>XGBoost</td><td>0.345<span class='ci'>[0.31–0.37]</span></td><td>0.237<span class='ci'>[0.23–0.33]</span></td><td>0.234<span class='ci'>[0.22–0.26]</span></td><td>0.189<span class='ci'>[0.18–0.27]</span></td><td>0.201<span class='ci'>[0.18–0.23]</span></td></tr></tbody></table>
+<p class="muted">macro_f1 with [95% cluster-bootstrap CI]. ★ = best model by block-CV score (the baseline is never eligible).</p></div>
+<h2 style="margin-top:26px">Feature ablation — RandomForest</h2>
+<div class="card scroll"><table><thead><tr><th>Feature set</th><th>Random 80/20 (leaky)</th><th>Spatial block CV</th><th>Syrdarya → Khorezm</th><th>Khorezm → Syrdarya</th></tr></thead><tbody><tr><td>Visible+NIR Only</td><td>0.307</td><td>0.248</td><td>0.231</td><td>0.193</td></tr><tr><td>Bare-Soil Window Only</td><td>0.320</td><td>0.245</td><td>0.243</td><td>0.215</td></tr><tr><td>Peak-Canopy Window Only</td><td>0.319</td><td>0.236</td><td>0.236</td><td>0.201</td></tr><tr><td>Dual-Window + SWIR (Full)</td><td>0.329</td><td>0.247</td><td>0.217</td><td>0.184</td></tr></tbody></table></div></section>
+<section id="figures"><h2>Figures</h2><div class="figs"><figure><a href="figures/01_study_areas_and_composites.png" target="_blank"><img loading="lazy" src="figures/01_study_areas_and_composites.png" alt="Study areas in Uzbekistan and the Sentinel-2 composites used as input."></a><figcaption><b>Figure 01.</b> Study areas in Uzbekistan and the Sentinel-2 composites used as input.</figcaption></figure><figure><a href="figures/02_leakage_vs_blockcv_vs_transfer.png" target="_blank"><img loading="lazy" src="figures/02_leakage_vs_blockcv_vs_transfer.png" alt="H3: how the score changes with the validation protocol. Dashed line = random guessing."></a><figcaption><b>Figure 02.</b> H3: how the score changes with the validation protocol. Dashed line = random guessing.</figcaption></figure><figure><a href="figures/03_ablation_matrix.png" target="_blank"><img loading="lazy" src="figures/03_ablation_matrix.png" alt="H1 and H2: which feature sets help, for the best model."></a><figcaption><b>Figure 03.</b> H1 and H2: which feature sets help, for the best model.</figcaption></figure><figure><a href="figures/04_confusion_matrices.png" target="_blank"><img loading="lazy" src="figures/04_confusion_matrices.png" alt="Which classes get confused, inside Syrdarya and when transferred to Khorezm."></a><figcaption><b>Figure 04.</b> Which classes get confused, inside Syrdarya and when transferred to Khorezm.</figcaption></figure><figure><a href="figures/05_shap_importance.png" target="_blank"><img loading="lazy" src="figures/05_shap_importance.png" alt="Which bands and indices the tree model relies on most."></a><figcaption><b>Figure 05.</b> Which bands and indices the tree model relies on most.</figcaption></figure><figure><a href="figures/06_error_analysis.png" target="_blank"><img loading="lazy" src="figures/06_error_analysis.png" alt="Spectral values of correct vs wrong predictions."></a><figcaption><b>Figure 06.</b> Spectral values of correct vs wrong predictions.</figcaption></figure></div></section>
+<section id="limits"><h2>Limitations &amp; logged fallbacks</h2><div class="card"><ul class="clean">
+<li>Labels are a 250 m global <i>model</i> (Ivushkin et al., 2019), not field EC measurements; features are 20 m pixels.</li>
+<li>The label year (2016) is before every usable Sentinel-2 year (2018).</li>
+<li>Cropland mask is ESA WorldCover 2021, applied to other years.</li>
+<li>Rare classes: {&quot;khorezm&quot;: {&quot;0&quot;: 1349, &quot;1&quot;: 1646, &quot;2&quot;: 5}, &quot;samarkand&quot;: {&quot;0&quot;: 1258, &quot;1&quot;: 1717, &quot;2&quot;: 18, &quot;3&quot;: 7}, &quot;syrdarya&quot;: {&quot;0&quot;: 2185, &quot;1&quot;: 782, &quot;2&quot;: 32, &quot;3&quot;: 1}}</li></ul>
+<h3 style="margin-top:14px">Fallbacks logged by the pipeline</h3><ul class="clean muted"><li>[sampling] syrdarya: only 84.1% of the box is inside Uzbekistan; sampling is restricted to that part</li></ul></div></section>
+<footer>Generated 2026-12-19T23:22 by <code>src/dashboard.py</code> from
+<code>outputs/metrics_summary.json</code>. Full numbers, citations and limitations: <code>reports/RESULTS_FACT_SHEET.md</code>.
+Data: Copernicus Sentinel-2 (ESA) · Cloud Score+ (Google) · ESA WorldCover v200 · Ivushkin et al. (2019) · USDOS LSIB · FAO GAUL 2025.</footer>
+</div></body></html>

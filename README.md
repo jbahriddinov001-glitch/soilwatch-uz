@@ -14,7 +14,7 @@ cd saltwatch-uz
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # exact transitive lock: requirements-lock.txt
 earthengine authenticate                 # or: earthengine authenticate --auth_mode=notebook
-export GCP_PROJECT_ID=<your-cloud-project-id>   # registered at code.earthengine.google.com/register
+export GCP_PROJECT_ID=saltwatch-uz      # registered for noncommercial use (Community tier)
 ```
 
 ## Run
@@ -25,6 +25,7 @@ python run_all.py --mode preflight        # inspect datasets live -> reports/DAT
 python run_all.py --mode pilot            # 100 points/basin end to end
 python run_all.py --mode full             # 3000 points/basin end to end
 python run_all.py --mode full --reuse-samples   # re-run ML/plots without re-sampling
+python run_all.py --mode viz              # redraw figures, map, dashboard (no retraining)
 python run_all.py --mode reports          # rebuild fact sheet + study guide from outputs
 ```
 
@@ -34,6 +35,7 @@ Exit codes: `0` success, `2` blocked (needs you: auth, project, dataset access),
 
 | path | what |
 |---|---|
+| **`outputs/dashboard.html`** | **start here: one page with results, hypotheses, map, figures** |
 | `reports/DATASET_AUDIT.md` | live dataset specs, coverage, temporal pairing |
 | `outputs/metrics_summary.json` | every metric, CI, paired test, hypothesis verdict |
 | `outputs/ablation_table.csv` | feature set × model × protocol table |
@@ -49,3 +51,7 @@ and collected in the fact sheet.
 
 The map's basemaps and Leaflet library load from the internet when it is opened; Earth Engine
 tile layers in it expire after some hours (re-run to refresh).
+
+Sampling is restricted to Uzbek territory (`CLIP_TO_COUNTRY` in `src/config.py`): 15.9% of the
+Syrdarya box lies in Kazakhstan. Borders (`data/boundaries/`) come from USDOS LSIB 2017 and
+FAO GAUL 2025 via Earth Engine.

@@ -24,3 +24,4 @@ outputs/models/*
 !outputs/models/.gitkeep
 *.tif
 *.tiff
+!data/boundaries/

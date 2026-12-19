@@ -43,31 +43,31 @@ A: Agreement between Sentinel-2 features and the Ivushkin et al. (2019) salinity
 
 **Q2. How much did the random split inflate your score?**
 
-A: Random split 0.332 [95% CI 0.294–0.372] vs spatial block CV 0.343 [95% CI 0.307–0.379] (LogisticRegression, Full features). H3 verdict: partially supported.
+A: Random split 0.329 [95% CI 0.303–0.355] vs spatial block CV 0.247 [95% CI 0.237–0.342] (RandomForest, Full features). H3 verdict: partially supported.
 
 **Q3. Does the model transfer to a new basin?**
 
-A: Syrdarya→Khorezm 0.314 [95% CI 0.297–0.330]; Khorezm→Syrdarya 0.220 [95% CI 0.200–0.242].
+A: Syrdarya→Khorezm 0.217 [95% CI 0.198–0.239]; Khorezm→Syrdarya 0.184 [95% CI 0.173–0.260].
 
 **Q4. Did SWIR bands help (H1)?**
 
-A: Visible+NIR only: 0.287 [95% CI 0.257–0.316]; Full: 0.343 [95% CI 0.307–0.379]. Verdict: supported (paired difference {"diff": 0.055973488440050345, "ci_low": 0.03124117363254913, "ci_high": 0.08180273732812586, "p_bootstrap": 0.0, "n_boot_valid": 1000, "n_groups": 70, "wilcoxon_folds_p": 0.0625, "wilcoxon_note": "5 folds: very low power, supplementary only"}).
+A: Visible+NIR only: 0.248 [95% CI 0.239–0.341]; Full: 0.247 [95% CI 0.237–0.342]. Verdict: not supported (paired difference {"diff": -0.0014410030618818293, "ci_low": -0.009143745959935194, "ci_high": 0.006542208855891157, "p_bootstrap": 0.76, "n_boot_valid": 1000, "n_groups": 63, "wilcoxon_folds_p": 0.625, "wilcoxon_note": "5 folds: very low power, supplementary only"}).
 
 **Q5. Why two seasons (H2)?**
 
-A: Bare-soil only 0.314 [95% CI 0.275–0.350], peak-canopy only 0.281 [95% CI 0.254–0.309], both 0.343 [95% CI 0.307–0.379]. Verdict: supported.
+A: Bare-soil only 0.245 [95% CI 0.236–0.335], peak-canopy only 0.236 [95% CI 0.226–0.328], both 0.247 [95% CI 0.237–0.342]. Verdict: partially supported.
 
 **Q6. The salinity map is from before Sentinel-2. Isn't that a problem?**
 
-A: Yes. The sensitivity run re-extracts the same points with recent imagery: 0.343 vs 0.329 (macro_f1).
+A: Yes. The sensitivity run re-extracts the same points with recent imagery: 0.247 vs 0.242 (macro_f1).
 
 **Q7. Which features mattered most?**
 
-A: SHAP TreeExplainer on XGBoost: top features ['bare_B12', 'bare_NDSI_SWIR', 'peak_SI4', 'bare_VSSI', 'bare_B11']; share by window {'bare': 1.1287784576416016, 'peak': 0.8370243906974792}.
+A: SHAP TreeExplainer on RandomForest: top features ['bare_NDSI_SWIR', 'bare_B11', 'bare_SAVI', 'peak_VSSI', 'peak_SI4']; share by window {'bare': 0.15095727658249689, 'peak': 0.13217538085207584}.
 
 **Q8. Where does the model fail?**
 
-A: See figure 06 and `outputs/error_analysis_medians.csv`: median spectral values of correct, over-predicted and under-predicted points. Medians: [{"protocol": "block_cv", "error": "correct", "bare_SI1": 0.1969, "bare_NDVI": 0.1402, "bare_NDSI_SWIR": 0.0949, "bare_B11": 0.2358, "peak_NDVI": 0.4409, "peak_SI3": 0.1041}, {"protocol": "block_cv", "error": "over", "bare_SI1": 0.2073, "bare_NDVI": 0.1309, "bare_NDSI_SWIR": 0.1161, "bare_B11": 0.2366, "peak_NDVI": 0.4515, "peak_SI3": 0.1028}, {"protocol": "block_cv", "error": "under", "bare_SI1": 0.18, "bare_NDVI": 0.1824, "bare_NDSI_SWIR": 0.1061, "bare_B11": 0.2293, "peak_NDVI": 0.4441, "peak_SI3": 0.1023}, {"protocol": "transfer_syrdarya_to_khorezm", "error": "correct", "bare_SI1": 0.2137, "bare_NDVI": 0.1309, "bare_NDSI_SWIR": 0.0821, "bare_B11": 0.2446, "peak_NDVI": 0.3379, "peak_SI3": 0.108}] …
+A: See figure 06 and `outputs/error_analysis_medians.csv`: median spectral values of correct, over-predicted and under-predicted points. Medians: [{"protocol": "block_cv", "error": "correct", "bare_SI1": 0.1883, "bare_NDVI": 0.1694, "bare_NDSI_SWIR": 0.1007, "bare_B11": 0.2394, "peak_NDVI": 0.4255, "peak_SI3": 0.1058}, {"protocol": "block_cv", "error": "over", "bare_SI1": 0.2139, "bare_NDVI": 0.2239, "bare_NDSI_SWIR": 0.0858, "bare_B11": 0.2723, "peak_NDVI": 0.1913, "peak_SI3": 0.1595}, {"protocol": "block_cv", "error": "under", "bare_SI1": 0.1908, "bare_NDVI": 0.175, "bare_NDSI_SWIR": 0.0962, "bare_B11": 0.2437, "peak_NDVI": 0.4092, "peak_SI3": 0.1064}, {"protocol": "transfer_syrdarya_to_khorezm", "error": "correct", "bare_SI1": 0.2077, "bare_NDVI": 0.1355, "bare_NDSI_SWIR": 0.0859, "bare_B11": 0.2409, "peak_NDVI": 0.3738, "peak_SI3": 0.1011}] …
 
 **Q9. Why did you sample at 20 m when the label is much coarser?**
 

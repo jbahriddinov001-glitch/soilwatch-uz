@@ -4,6 +4,7 @@
   python run_all.py --mode preflight   # authenticate + inspect datasets -> DATASET_AUDIT.md
   python run_all.py --mode pilot       # 100 points/basin end to end
   python run_all.py --mode full        # FULL_POINTS_PER_BASIN points/basin end to end
+  python run_all.py --mode viz         # redraw figures, map, dashboard + reports (no retraining)
   python run_all.py --mode reports     # rebuild fact sheet + study guide from saved outputs
 
 Exit codes: 0 = success, 2 = blocked (needs human action), 1 = error.
@@ -39,11 +40,28 @@ def run_pipeline(mode: str, paths: Paths, reuse: bool) -> None:
     train_eval.run(df, paths, task, mode=mode, recent=recent, specs=specs)
     explain_and_viz.run(df, paths)
     reporting.write_reports(paths)
+    from src import dashboard
+    dashboard.write(paths)
+
+
+def redraw(paths: Paths, source: str) -> None:
+    """Figures, map, dashboard and reports from saved outputs - no Earth Engine, no training."""
+    from src import boundaries, dashboard
+    specs = preflight.load_specs(paths)
+    if boundaries.load(paths)[0] is None:
+        boundaries.fetch(paths)
+    df = pd.read_csv(paths.processed / f"samples_{source}.csv")
+    df, _ = data_checks.run_checks(df, paths, task=specs["salinity"]["target_kind"], label=source)
+    explain_and_viz.run(df, paths)
+    reporting.write_reports(paths)
+    dashboard.write(paths)
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", required=True, choices=["preflight", "pilot", "full", "reports"])
+    ap.add_argument("--mode", required=True, choices=["preflight", "pilot", "full", "viz", "reports"])
+    ap.add_argument("--from", dest="source", default="full", choices=["pilot", "full"],
+                    help="for --mode viz: which sample set the saved results came from")
     ap.add_argument("--reuse-samples", action="store_true",
                     help="skip Earth Engine sampling if data/processed/samples_<mode>.csv exists")
     a = ap.parse_args(argv)
@@ -53,6 +71,8 @@ def main(argv=None) -> int:
             preflight.run(paths)
         elif a.mode == "reports":
             reporting.write_reports(paths)
+        elif a.mode == "viz":
+            redraw(paths, a.source)
         else:
             if not paths.specs.exists():
                 print("[run] no preflight specs yet - running preflight first")

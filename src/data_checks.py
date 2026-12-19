@@ -95,6 +95,24 @@ def run_checks(df: pd.DataFrame, paths: Paths, task: str | None = None,
         if rep[k]:
             config.log_fallback(paths, "data_checks", f"{label}: {k} = {rep[k]} rows removed")
 
+    # --- inside the country? (audit with the display boundary, 1 km tolerance)
+    from . import boundaries
+    country = boundaries.load(paths)[0] if config.CLIP_TO_COUNTRY else None
+    if country:
+        from shapely.geometry import Point, shape
+        from shapely.prepared import prep
+        uz = prep(shape(country["features"][0]["geometry"]).buffer(0.01))
+        out_c = np.array([not uz.contains(Point(x, y)) for x, y in zip(df.longitude, df.latitude)])
+        rep["outside_country"] = {b: int(out_c[(df.basin == b).to_numpy()].sum()) for b in df.basin.unique()}
+        if out_c.mean() > 0.01:
+            raise DataCheckError(f"{out_c.sum()} points ({out_c.mean():.1%}) lie outside "
+                                 f"{config.COUNTRY_NAME}: {rep['outside_country']}. Re-sample with "
+                                 "CLIP_TO_COUNTRY = True.")
+        if out_c.any():
+            config.log_fallback(paths, "data_checks", f"{label}: {int(out_c.sum())} points within 1 km of "
+                                "the border fall outside the simplified display boundary; removed")
+            df = df.loc[~out_c]
+
     # --- blocks -----------------------------------------------------------
     df = assign_blocks(df)
     blocks = df.groupby("basin")["block_id"].apply(lambda s: set(s))

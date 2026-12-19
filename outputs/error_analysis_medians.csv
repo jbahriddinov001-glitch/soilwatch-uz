@@ -1,7 +1,7 @@
 protocol,error,bare_SI1,bare_NDVI,bare_NDSI_SWIR,bare_B11,peak_NDVI,peak_SI3
-block_cv,correct,0.1969,0.1402,0.0949,0.2358,0.4409,0.1041
-block_cv,over,0.2073,0.1309,0.1161,0.2366,0.4515,0.1028
-block_cv,under,0.18,0.1824,0.1061,0.2293,0.4441,0.1023
-transfer_syrdarya_to_khorezm,correct,0.2137,0.1309,0.0821,0.2446,0.3379,0.108
-transfer_syrdarya_to_khorezm,over,0.2144,0.1572,0.0904,0.2537,0.3753,0.0998
-transfer_syrdarya_to_khorezm,under,0.2044,0.0962,0.0813,0.216,0.4352,0.1001
+block_cv,correct,0.1883,0.1694,0.1007,0.2394,0.4255,0.1058
+block_cv,over,0.2139,0.2239,0.0858,0.2723,0.1913,0.1595
+block_cv,under,0.1908,0.175,0.0962,0.2437,0.4092,0.1064
+transfer_syrdarya_to_khorezm,correct,0.2077,0.1355,0.0859,0.2409,0.3738,0.1011
+transfer_syrdarya_to_khorezm,over,0.2362,0.1619,0.0964,0.2753,0.2363,0.1736
+transfer_syrdarya_to_khorezm,under,0.2077,0.1279,0.0834,0.2366,0.3893,0.1016

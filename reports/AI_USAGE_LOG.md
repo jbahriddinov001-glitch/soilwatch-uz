@@ -50,6 +50,26 @@ specification (research questions, datasets, study boxes, windows, indices, prot
   model and changed no other result.
 - Figure 01 panel titles were cut off; shortened.
 
+**2026-12-19 (session 4: visuals, and a real border error)**
+- Fetched Uzbekistan's country border (USDOS LSIB 2017) and 14 regions (FAO GAUL 2025; the 2015
+  version is deprecated) from Earth Engine into `data/boundaries/`.
+- Redesigned figure 01 (Uzbekistan map with regions, labelled study boxes, scale bar, composites
+  grid), applied one validated colour-blind-safe palette to all figures, and drew the chance
+  baseline as a dashed reference line in figure 02.
+- Rebuilt the interactive map: satellite basemap, everything outside Uzbekistan dimmed, panning
+  limited to the country, region borders with names, results side panel, legends, click popups.
+  Bugs: overlay script ran before the map existed (blank map) — deferred to page load; CartoDB
+  tiles now need an API key — switched to Esri light grey; 5 regions were GeometryCollections —
+  converted to MultiPolygons.
+- Added `outputs/dashboard.html` (results, comparisons with chance, hypotheses, map, tables,
+  figures, limitations) generated from `metrics_summary.json`.
+- **Found a real data error while checking the map: 562 of 3000 Syrdarya points (18.7%) were in
+  Kazakhstan**, because the study box crosses the border (only 84.1% of it is in Uzbekistan).
+  Sampling is now clipped to Uzbekistan, `data_checks` fails if >1% of points are outside the
+  country, and a test covers it. The full run was repeated. **Results changed:** H1 went from
+  "supported" to "not supported", H2 from "supported" to "partially supported"; all models are now
+  at or below the chance baseline. The earlier numbers in git history are invalid.
+
 Synthetic data appears only inside `tests/` and is never written to `outputs/` or `reports/`
 of the project.
 

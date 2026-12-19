@@ -66,3 +66,21 @@ def test_block_cv_deterministic():
 
 def test_seed_is_42():
     assert config.SEED == 42
+
+
+def test_points_outside_country_fail_loudly(tmp_paths):
+    """A synthetic 'country' covering only part of the Syrdarya box must trigger the check."""
+    import json
+    import pytest
+    from conftest import synthetic_samples
+    w, s, e, n = config.BASINS["syrdarya"]
+    others = [config.BASINS[b] for b in config.BASINS if b != "syrdarya"]
+    polys = [[[[w, s], [(w + e) / 2, s], [(w + e) / 2, n], [w, n], [w, s]]]]          # half the box
+    polys += [[[[a, b], [c, b], [c, d], [a, d], [a, b]]] for a, b, c, d in others]   # other boxes fully
+    d = tmp_paths.root / "data" / "boundaries"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "uzbekistan.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"name": "test"},
+         "geometry": {"type": "MultiPolygon", "coordinates": polys}}]}))
+    with pytest.raises(data_checks.DataCheckError, match="outside"):
+        data_checks.run_checks(synthetic_samples(150), tmp_paths, task="classification", label="border")

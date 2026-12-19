@@ -1,2 +1,1 @@
-{"time": "2026-12-19T22:02:23", "stage": "data_checks", "message": "full: dropped_outside_box = 2 rows removed"}
-{"time": "2026-12-19T22:09:37", "stage": "shap", "message": "best model LogisticRegression is not a tree model; SHAP explains the best tree model (XGBoost) instead"}
+{"time": "2026-12-19T23:01:46", "stage": "sampling", "message": "syrdarya: only 84.1% of the box is inside Uzbekistan; sampling is restricted to that part"}
