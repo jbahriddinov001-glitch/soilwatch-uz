@@ -226,3 +226,27 @@ Data: Copernicus Sentinel-2 (ESA) · Cloud Score+ (Google) · ESA WorldCover v20
     out.write_text(page)
     print(f"[dashboard] {out}")
     return out
+
+
+def write_standalone(paths: Paths, dest=None):
+    """One self-contained HTML file to share: figures inlined as data URIs, the map
+    inlined via iframe srcdoc. Only the basemap tiles and Leaflet still load online."""
+    import base64
+    import re
+    page = (paths.outputs / "dashboard.html").read_text()
+    for f, _ in FIGS:
+        png = paths.figures / f"{f}.png"
+        if png.exists():
+            uri = "data:image/png;base64," + base64.b64encode(png.read_bytes()).decode()
+            page = page.replace(f'src="figures/{f}.png"', f'src="{uri}"')
+            page = page.replace(f'href="figures/{f}.png" target="_blank"', 'href="#figures"')
+    mp = paths.outputs / "saltwatch_map.html"
+    if mp.exists():
+        srcdoc = html.escape(mp.read_text(), quote=True)
+        page = page.replace('<iframe class="map" src="saltwatch_map.html"',
+                            f'<iframe class="map" srcdoc="{srcdoc}"')
+        page = re.sub(r' <a href="saltwatch_map.html" target="_blank">Open full screen ↗</a>', "", page)
+    out = dest or (paths.outputs / "SaltWatchUZ_dashboard.html")
+    out.write_text(page)
+    print(f"[dashboard] standalone -> {out} ({out.stat().st_size / 1e6:.1f} MB)")
+    return out
