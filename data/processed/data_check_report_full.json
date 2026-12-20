@@ -1,0 +1,91 @@
+{
+  "label": "full",
+  "n_input": 9000,
+  "nan_per_column": {},
+  "inf_per_column": {},
+  "dropped_nan_inf": 0,
+  "reflectance_out_of_range_per_column": {},
+  "dropped_reflectance_out_of_range": 0,
+  "dropped_duplicates": 0,
+  "bounds": {
+    "khorezm": {
+      "lon_min": 60.40008378914772,
+      "lon_max": 60.84971844526399,
+      "lat_min": 41.35002703821919,
+      "lat_max": 41.69998809799159,
+      "box": [
+        60.4,
+        41.35,
+        60.85,
+        41.7
+      ]
+    },
+    "samarkand": {
+      "lon_min": 66.75008426578684,
+      "lon_max": 67.19993416833478,
+      "lat_min": 39.55002172671472,
+      "lat_max": 39.89974754299936,
+      "box": [
+        66.75,
+        39.55,
+        67.2,
+        39.9
+      ]
+    },
+    "syrdarya": {
+      "lon_min": 68.40002382443542,
+      "lon_max": 68.89998828217924,
+      "lat_min": 40.35002116254265,
+      "lat_max": 40.69984707384425,
+      "box": [
+        68.4,
+        40.35,
+        68.9,
+        40.7
+      ]
+    }
+  },
+  "dropped_outside_box": 0,
+  "outside_country": {
+    "syrdarya": 0,
+    "khorezm": 0,
+    "samarkand": 0
+  },
+  "blocks_per_basin": {
+    "khorezm": 63,
+    "samarkand": 63,
+    "syrdarya": 63
+  },
+  "cross_basin_block_overlap": {
+    "khorezm&samarkand": 0,
+    "khorezm&syrdarya": 0,
+    "samarkand&syrdarya": 0
+  },
+  "n_points_per_basin": {
+    "syrdarya": 3000,
+    "khorezm": 3000,
+    "samarkand": 3000
+  },
+  "class_counts": {
+    "khorezm": {
+      "0": 1349,
+      "1": 1646,
+      "2": 5,
+      "3": 0
+    },
+    "samarkand": {
+      "0": 1258,
+      "1": 1717,
+      "2": 18,
+      "3": 7
+    },
+    "syrdarya": {
+      "0": 2185,
+      "1": 782,
+      "2": 32,
+      "3": 1
+    }
+  },
+  "imbalance_ratio_train": 2185.0,
+  "n_output": 9000
+}

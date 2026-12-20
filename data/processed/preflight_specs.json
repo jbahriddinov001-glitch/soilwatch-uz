@@ -1,0 +1,3379 @@
+{
+  "generated": "2026-12-19T21:34:04",
+  "cloud_score_plus": {
+    "bands": [
+      {
+        "band": "cs",
+        "crs": "EPSG:32642",
+        "nominal_scale_m": 10
+      },
+      {
+        "band": "cs_cdf",
+        "crs": "EPSG:32642",
+        "nominal_scale_m": 10
+      }
+    ],
+    "first_date": "2015-09-03",
+    "last_date": "2026-12-16",
+    "types": {
+      "cs": {
+        "type": "PixelType",
+        "precision": "double"
+      },
+      "cs_cdf": {
+        "type": "PixelType",
+        "precision": "double"
+      }
+    },
+    "has_cs_cdf": true
+  },
+  "s2": {
+    "bands": [
+      {
+        "band": "B2",
+        "crs": "EPSG:32642",
+        "nominal_scale_m": 10
+      },
+      {
+        "band": "B3",
+        "crs": "EPSG:32642",
+        "nominal_scale_m": 10
+      },
+      {
+        "band": "B4",
+        "crs": "EPSG:32642",
+        "nominal_scale_m": 10
+      },
+      {
+        "band": "B8",
+        "crs": "EPSG:32642",
+        "nominal_scale_m": 10
+      },
+      {
+        "band": "B11",
+        "crs": "EPSG:32642",
+        "nominal_scale_m": 20
+      },
+      {
+        "band": "B12",
+        "crs": "EPSG:32642",
+        "nominal_scale_m": 20
+      },
+      {
+        "band": "SCL",
+        "crs": "EPSG:32642",
+        "nominal_scale_m": 20
+      }
+    ],
+    "first_date": "2016-05-20",
+    "first_id": "20160520T061642_20160520T062638_T42TVL",
+    "last_date": "2026-12-19",
+    "types": {
+      "B11": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 65535
+      },
+      "B12": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 65535
+      },
+      "B2": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 65535
+      },
+      "B3": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 65535
+      },
+      "B4": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 65535
+      },
+      "B8": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 65535
+      },
+      "SCL": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      }
+    },
+    "date_range_note": "dates are for images intersecting the syrdarya box",
+    "counts": {
+      "syrdarya|2017|bare": {
+        "n_images": 1,
+        "n_with_cs_plus": 1
+      },
+      "syrdarya|2017|peak": {
+        "n_images": 22,
+        "n_with_cs_plus": 22
+      },
+      "syrdarya|2018|bare": {
+        "n_images": 7,
+        "n_with_cs_plus": 7
+      },
+      "syrdarya|2018|peak": {
+        "n_images": 4,
+        "n_with_cs_plus": 4
+      },
+      "syrdarya|2019|bare": {
+        "n_images": 46,
+        "n_with_cs_plus": 46
+      },
+      "syrdarya|2019|peak": {
+        "n_images": 54,
+        "n_with_cs_plus": 54
+      },
+      "syrdarya|2020|bare": {
+        "n_images": 44,
+        "n_with_cs_plus": 44
+      },
+      "syrdarya|2020|peak": {
+        "n_images": 48,
+        "n_with_cs_plus": 48
+      },
+      "syrdarya|2021|bare": {
+        "n_images": 44,
+        "n_with_cs_plus": 44
+      },
+      "syrdarya|2021|peak": {
+        "n_images": 46,
+        "n_with_cs_plus": 46
+      },
+      "syrdarya|2022|bare": {
+        "n_images": 44,
+        "n_with_cs_plus": 44
+      },
+      "syrdarya|2022|peak": {
+        "n_images": 50,
+        "n_with_cs_plus": 50
+      },
+      "syrdarya|2023|bare": {
+        "n_images": 44,
+        "n_with_cs_plus": 44
+      },
+      "syrdarya|2023|peak": {
+        "n_images": 48,
+        "n_with_cs_plus": 48
+      },
+      "syrdarya|2024|bare": {
+        "n_images": 46,
+        "n_with_cs_plus": 46
+      },
+      "syrdarya|2024|peak": {
+        "n_images": 50,
+        "n_with_cs_plus": 50
+      },
+      "syrdarya|2025|bare": {
+        "n_images": 51,
+        "n_with_cs_plus": 51
+      },
+      "syrdarya|2025|peak": {
+        "n_images": 63,
+        "n_with_cs_plus": 63
+      },
+      "syrdarya|2026|bare": {
+        "n_images": 50,
+        "n_with_cs_plus": 50
+      },
+      "syrdarya|2026|peak": {
+        "n_images": 64,
+        "n_with_cs_plus": 64
+      },
+      "khorezm|2017|bare": {
+        "n_images": 6,
+        "n_with_cs_plus": 6
+      },
+      "khorezm|2017|peak": {
+        "n_images": 36,
+        "n_with_cs_plus": 36
+      },
+      "khorezm|2018|bare": {
+        "n_images": 8,
+        "n_with_cs_plus": 8
+      },
+      "khorezm|2018|peak": {
+        "n_images": 17,
+        "n_with_cs_plus": 17
+      },
+      "khorezm|2019|bare": {
+        "n_images": 66,
+        "n_with_cs_plus": 66
+      },
+      "khorezm|2019|peak": {
+        "n_images": 72,
+        "n_with_cs_plus": 72
+      },
+      "khorezm|2020|bare": {
+        "n_images": 66,
+        "n_with_cs_plus": 66
+      },
+      "khorezm|2020|peak": {
+        "n_images": 78,
+        "n_with_cs_plus": 78
+      },
+      "khorezm|2021|bare": {
+        "n_images": 66,
+        "n_with_cs_plus": 66
+      },
+      "khorezm|2021|peak": {
+        "n_images": 78,
+        "n_with_cs_plus": 78
+      },
+      "khorezm|2022|bare": {
+        "n_images": 66,
+        "n_with_cs_plus": 66
+      },
+      "khorezm|2022|peak": {
+        "n_images": 78,
+        "n_with_cs_plus": 78
+      },
+      "khorezm|2023|bare": {
+        "n_images": 60,
+        "n_with_cs_plus": 60
+      },
+      "khorezm|2023|peak": {
+        "n_images": 81,
+        "n_with_cs_plus": 81
+      },
+      "khorezm|2024|bare": {
+        "n_images": 66,
+        "n_with_cs_plus": 66
+      },
+      "khorezm|2024|peak": {
+        "n_images": 78,
+        "n_with_cs_plus": 78
+      },
+      "khorezm|2025|bare": {
+        "n_images": 82,
+        "n_with_cs_plus": 82
+      },
+      "khorezm|2025|peak": {
+        "n_images": 90,
+        "n_with_cs_plus": 90
+      },
+      "khorezm|2026|bare": {
+        "n_images": 78,
+        "n_with_cs_plus": 78
+      },
+      "khorezm|2026|peak": {
+        "n_images": 118,
+        "n_with_cs_plus": 118
+      },
+      "samarkand|2017|bare": {
+        "n_images": 17,
+        "n_with_cs_plus": 17
+      },
+      "samarkand|2017|peak": {
+        "n_images": 62,
+        "n_with_cs_plus": 62
+      },
+      "samarkand|2018|bare": {
+        "n_images": 16,
+        "n_with_cs_plus": 16
+      },
+      "samarkand|2018|peak": {
+        "n_images": 16,
+        "n_with_cs_plus": 16
+      },
+      "samarkand|2019|bare": {
+        "n_images": 92,
+        "n_with_cs_plus": 92
+      },
+      "samarkand|2019|peak": {
+        "n_images": 100,
+        "n_with_cs_plus": 100
+      },
+      "samarkand|2020|bare": {
+        "n_images": 88,
+        "n_with_cs_plus": 88
+      },
+      "samarkand|2020|peak": {
+        "n_images": 104,
+        "n_with_cs_plus": 104
+      },
+      "samarkand|2021|bare": {
+        "n_images": 88,
+        "n_with_cs_plus": 88
+      },
+      "samarkand|2021|peak": {
+        "n_images": 100,
+        "n_with_cs_plus": 100
+      },
+      "samarkand|2022|bare": {
+        "n_images": 88,
+        "n_with_cs_plus": 88
+      },
+      "samarkand|2022|peak": {
+        "n_images": 104,
+        "n_with_cs_plus": 104
+      },
+      "samarkand|2023|bare": {
+        "n_images": 84,
+        "n_with_cs_plus": 84
+      },
+      "samarkand|2023|peak": {
+        "n_images": 100,
+        "n_with_cs_plus": 100
+      },
+      "samarkand|2024|bare": {
+        "n_images": 88,
+        "n_with_cs_plus": 88
+      },
+      "samarkand|2024|peak": {
+        "n_images": 100,
+        "n_with_cs_plus": 100
+      },
+      "samarkand|2025|bare": {
+        "n_images": 88,
+        "n_with_cs_plus": 88
+      },
+      "samarkand|2025|peak": {
+        "n_images": 116,
+        "n_with_cs_plus": 116
+      },
+      "samarkand|2026|bare": {
+        "n_images": 108,
+        "n_with_cs_plus": 108
+      },
+      "samarkand|2026|peak": {
+        "n_images": 129,
+        "n_with_cs_plus": 129
+      }
+    },
+    "count_note": "counts are image granules (tiles x dates) intersecting the box; one date can contribute several granules"
+  },
+  "worldcover": {
+    "bands": [
+      {
+        "band": "Map",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 9.276624232772797
+      }
+    ],
+    "id": "2021",
+    "types": {
+      "Map": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      }
+    },
+    "class_histogram_100m": {
+      "khorezm": {
+        "10": 567.3686274509804,
+        "20": 8836.086274509806,
+        "30": 44,
+        "40": 145338.52941176516,
+        "50": 30378.462745097935,
+        "60": 4823.521568627452,
+        "80": 5121.984313725506,
+        "90": 66.9921568627451
+      },
+      "samarkand": {
+        "10": 6231.878431372545,
+        "20": 56,
+        "30": 30427.72156862749,
+        "40": 104799.04313725479,
+        "50": 46486.44705882355,
+        "60": 4979.137254901955,
+        "80": 2192.713725490197,
+        "90": 4
+      },
+      "syrdarya": {
+        "10": 360.67058823529413,
+        "30": 43720.219607843166,
+        "40": 134695.34901960666,
+        "50": 14836.67450980391,
+        "60": 14181.168627450974,
+        "80": 8996.843137254902,
+        "90": 72
+      }
+    },
+    "cropland_fraction": {
+      "khorezm": 0.7446500883532119,
+      "samarkand": 0.536943772689316,
+      "syrdarya": 0.6211082356061672
+    }
+  },
+  "salinity": {
+    "asset_id": "projects/sat-io/open-datasets/global_soil_salinity",
+    "asset_type": "IMAGE_COLLECTION",
+    "collection_size": 105,
+    "images": [
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000000000-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000000000-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000000000-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000000000-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000000000-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000032768-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000032768-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000032768-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000032768-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000032768-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000065536-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000065536-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000065536-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000065536-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1986-0000065536-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 504921600000,
+        "date": "1986-01-01",
+        "year": 1986
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000000000-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000000000-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000000000-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000000000-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000000000-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000032768-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000032768-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000032768-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000032768-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000032768-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000065536-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000065536-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000065536-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000065536-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap1992-0000065536-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 694224000000,
+        "date": "1992-01-01",
+        "year": 1992
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000000000-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000000000-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000000000-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000000000-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000000000-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000032768-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000032768-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000032768-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000032768-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000032768-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000065536-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000065536-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000065536-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000065536-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2000-0000065536-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 946684800000,
+        "date": "2000-01-01",
+        "year": 2000
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000000000-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000000000-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000000000-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000000000-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000000000-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000032768-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000032768-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000032768-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000032768-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000032768-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000065536-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000065536-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000065536-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000065536-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2002-0000065536-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1009843200000,
+        "date": "2002-01-01",
+        "year": 2002
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000000000-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000000000-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000000000-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000000000-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000000000-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000032768-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000032768-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000032768-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000032768-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000032768-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000065536-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000065536-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000065536-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000065536-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2005-0000065536-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1104537600000,
+        "date": "2005-01-01",
+        "year": 2005
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000000000-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000000000-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000000000-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000000000-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000000000-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000032768-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000032768-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000032768-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000032768-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000032768-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000065536-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000065536-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000065536-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000065536-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2009-0000065536-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1230768000000,
+        "date": "2009-01-01",
+        "year": 2009
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000000000-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000000000-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000000000-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000000000-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000000000-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000032768-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000032768-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000032768-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000032768-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000032768-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000065536-0000000000",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000065536-0000032768",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000065536-0000065536",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000065536-0000098304",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      },
+      {
+        "bands": [
+          "b1"
+        ],
+        "id": "salMap2016-0000065536-0000131072",
+        "props": [
+          "system:time_start",
+          "num_bands",
+          "id_no",
+          "ysize",
+          "system:footprint",
+          "system:time_end",
+          "system:version",
+          "xsize",
+          "system:id",
+          "system:asset_size",
+          "system:index",
+          "system:bands",
+          "system:band_names"
+        ],
+        "time_start": 1451606400000,
+        "date": "2016-01-01",
+        "year": 2016
+      }
+    ],
+    "selected_year": 2016,
+    "selected_tiles": [
+      "salMap2016-0000000000-0000000000",
+      "salMap2016-0000000000-0000032768",
+      "salMap2016-0000000000-0000065536",
+      "salMap2016-0000000000-0000098304",
+      "salMap2016-0000000000-0000131072",
+      "salMap2016-0000032768-0000000000",
+      "salMap2016-0000032768-0000032768",
+      "salMap2016-0000032768-0000065536",
+      "salMap2016-0000032768-0000098304",
+      "salMap2016-0000032768-0000131072",
+      "salMap2016-0000065536-0000000000",
+      "salMap2016-0000065536-0000032768",
+      "salMap2016-0000065536-0000065536",
+      "salMap2016-0000065536-0000098304",
+      "salMap2016-0000065536-0000131072"
+    ],
+    "selected_image_id": "mosaic of 15 tile(s) for 2016",
+    "band": "b1",
+    "band_specs": {
+      "bands": [
+        {
+          "band": "b1",
+          "crs": "EPSG:4326",
+          "nominal_scale_m": 250
+        }
+      ],
+      "types": {
+        "b1": {
+          "type": "PixelType",
+          "precision": "int",
+          "min": -2147483648,
+          "max": 2147483647
+        }
+      }
+    },
+    "per_basin": {
+      "khorezm": {
+        "hist": {
+          "0": 15370.952941176476,
+          "1": 15772.956862745095,
+          "2": 87.66666666666666,
+          "3": 2
+        },
+        "stats": {
+          "b1_max": 3,
+          "b1_mean": 0.5108057417344437,
+          "b1_min": 0,
+          "b1_p2": 0,
+          "b1_p50": 1,
+          "b1_p98": 1
+        },
+        "total_px": 31200,
+        "valid_and_cropland_px": 23530.807843137358,
+        "valid_px": 31233.5764705885,
+        "coverage_fraction": 1.0010761689291185
+      },
+      "samarkand": {
+        "hist": {
+          "0": 15508.690196078436,
+          "1": 15410.635294117652,
+          "2": 270.96862745098036,
+          "3": 42.67843137254902
+        },
+        "stats": {
+          "b1_max": 3,
+          "b1_mean": 0.5148599870825343,
+          "b1_min": 0,
+          "b1_p2": 0,
+          "b1_p50": 1,
+          "b1_p98": 1
+        },
+        "total_px": 31356,
+        "valid_and_cropland_px": 17155.847058823525,
+        "valid_px": 31232.97254901937,
+        "coverage_fraction": 0.9960764303169847
+      },
+      "syrdarya": {
+        "hist": {
+          "0": 24134.08235294113,
+          "1": 9109.098039215687,
+          "2": 1379.5960784313727,
+          "3": 81
+        },
+        "stats": {
+          "b1_max": 3,
+          "b1_mean": 0.34899055456811295,
+          "b1_min": 0,
+          "b1_p2": 0,
+          "b1_p50": 0,
+          "b1_p98": 2
+        },
+        "total_px": 34788,
+        "valid_and_cropland_px": 21921.066666666615,
+        "valid_px": 34703.776470588244,
+        "coverage_fraction": 0.9975789487923492
+      }
+    },
+    "target_kind": "classification",
+    "class_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "integer_band_type": true
+  },
+  "hwsd": {
+    "bands": [
+      {
+        "band": "HWSD2_ID",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "WISE30s_ID",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "COVERAGE",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "SHARE",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "WRB4",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "WRB_PHASES",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "WRB2_CODE",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "FAO90",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "KOPPEN",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "TEXTURE_USDA",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "REF_BULK_DENSITY",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "BULK_DENSITY",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "DRAINAGE",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "ROOT_DEPTH",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "AWC",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "PHASE1",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "PHASE2",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "ROOTS",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "IL",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      },
+      {
+        "band": "ADD_PROP",
+        "crs": "EPSG:4326",
+        "nominal_scale_m": 900
+      }
+    ],
+    "types": {
+      "ADD_PROP": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "AWC": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "BULK_DENSITY": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "COVERAGE": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "DRAINAGE": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "FAO90": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "HWSD2_ID": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "IL": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "KOPPEN": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "PHASE1": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "PHASE2": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "REF_BULK_DENSITY": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "ROOTS": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "ROOT_DEPTH": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "SHARE": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "TEXTURE_USDA": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "WISE30s_ID": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "WRB2_CODE": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "WRB4": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "WRB_PHASES": {
+        "type": "PixelType",
+        "precision": "float"
+      }
+    },
+    "asset_type": "IMAGE",
+    "usage": "metadata context only - mapping-unit ids are NOT treated as EC values"
+  },
+  "local_rasters": [],
+  "years": {
+    "salinity_reference_year": 2016,
+    "primary_s2_year": 2018,
+    "temporal_gap_years": 2,
+    "sensitivity_year": 2026,
+    "usable_years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "rule": "primary = earliest complete year where every basin has >= 3 Cloud-Score+-linked images in both windows; sensitivity = latest such year in [2024, 2025, 2026]"
+  },
+  "composite_stats": {
+    "khorezm|bare": {
+      "B11_max": 0.7009000000000001,
+      "B11_mean": 0.2375556882990791,
+      "B11_min": 0.010100000000000001,
+      "B12_max": 0.7477,
+      "B12_mean": 0.20176585980055087,
+      "B12_min": 0.0112,
+      "B2_max": 0.3653,
+      "B2_mean": 0.09556962634790739,
+      "B2_min": 0.0012000000000000001,
+      "B3_max": 0.3932,
+      "B3_mean": 0.1322088230203577,
+      "B3_min": 0.012100000000000001,
+      "B4_max": 0.44380000000000003,
+      "B4_mean": 0.1612743481565172,
+      "B4_min": 0.008450000000000001,
+      "B8_max": 0.5189,
+      "B8_mean": 0.2387321625282326,
+      "B8_min": 0.016300000000000002
+    },
+    "khorezm|peak": {
+      "B11_max": 0.49870000000000003,
+      "B11_mean": 0.22723555077187657,
+      "B11_min": 0.0114,
+      "B12_max": 0.4949,
+      "B12_mean": 0.16987354977221103,
+      "B12_min": 0.0109,
+      "B2_max": 0.25225,
+      "B2_mean": 0.08775269038646463,
+      "B2_min": 0.0064,
+      "B3_max": 0.2952,
+      "B3_mean": 0.1301775473003915,
+      "B3_min": 0.035,
+      "B4_max": 0.399,
+      "B4_mean": 0.14312584421221988,
+      "B4_min": 0.013550000000000001,
+      "B8_max": 0.6411,
+      "B8_mean": 0.3147898293999327,
+      "B8_min": 0.018500000000000003
+    },
+    "samarkand|bare": {
+      "B11_max": 0.7235,
+      "B11_mean": 0.21419255447022453,
+      "B11_min": 0.03515,
+      "B12_max": 0.7287,
+      "B12_mean": 0.1722920030084923,
+      "B12_min": 0.0308,
+      "B2_max": 0.4325,
+      "B2_mean": 0.08724992448343588,
+      "B2_min": 0.0001,
+      "B3_max": 0.4580000000000001,
+      "B3_mean": 0.12255078288709698,
+      "B3_min": 0.0234,
+      "B4_max": 0.47065,
+      "B4_mean": 0.13306941627807173,
+      "B4_min": 0.0067,
+      "B8_max": 0.6701,
+      "B8_mean": 0.25871042051013976,
+      "B8_min": 0.028200000000000003
+    },
+    "samarkand|peak": {
+      "B11_max": 0.7473000000000001,
+      "B11_mean": 0.24627237624357554,
+      "B11_min": 0.0599,
+      "B12_max": 0.6734,
+      "B12_mean": 0.17971996824908956,
+      "B12_min": 0.04445,
+      "B2_max": 0.45685000000000003,
+      "B2_mean": 0.08766101774078655,
+      "B2_min": 0.0001,
+      "B3_max": 0.46305,
+      "B3_mean": 0.13307155344922703,
+      "B3_min": 0.0279,
+      "B4_max": 0.45715,
+      "B4_mean": 0.14716836943429687,
+      "B4_min": 0.012100000000000001,
+      "B8_max": 0.5877,
+      "B8_mean": 0.30798917537286735,
+      "B8_min": 0.048
+    },
+    "syrdarya|bare": {
+      "B11_max": 0.41500000000000004,
+      "B11_mean": 0.23484465047668263,
+      "B11_min": 0.01035,
+      "B12_max": 0.388,
+      "B12_mean": 0.19126119612682457,
+      "B12_min": 0.009800000000000001,
+      "B2_max": 0.23805,
+      "B2_mean": 0.08156599752219643,
+      "B2_min": 0.0004,
+      "B3_max": 0.28600000000000003,
+      "B3_mean": 0.12269227907343587,
+      "B3_min": 0.0064,
+      "B4_max": 0.32405000000000006,
+      "B4_mean": 0.14794847343023104,
+      "B4_min": 0.007050000000000001,
+      "B8_max": 0.6208,
+      "B8_mean": 0.2250927448417578,
+      "B8_min": 0.00030000000000000003
+    },
+    "syrdarya|peak": {
+      "B11_max": 0.5445,
+      "B11_mean": 0.26160379476586937,
+      "B11_min": 0.0018000000000000002,
+      "B12_max": 0.446,
+      "B12_mean": 0.18844125481196433,
+      "B12_min": 0.0054,
+      "B2_max": 0.3937,
+      "B2_mean": 0.08068701805369938,
+      "B2_min": 0.0001,
+      "B3_max": 0.45740000000000003,
+      "B3_mean": 0.13066673930153808,
+      "B3_min": 0.0092,
+      "B4_max": 0.5152,
+      "B4_mean": 0.14522694942408712,
+      "B4_min": 0.0028,
+      "B8_max": 0.6256,
+      "B8_mean": 0.3532530817033069,
+      "B8_min": 0.0006000000000000001
+    }
+  },
+  "warnings": [],
+  "status": "OK"
+}
