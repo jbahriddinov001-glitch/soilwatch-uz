@@ -126,6 +126,33 @@ def feature_sets() -> dict[str, list[str]]:
 
 
 # ---------------------------------------------------------------------------
+# Reader-facing definitions (dashboard + map)
+# ---------------------------------------------------------------------------
+# Names and ECe ranges: Ivushkin et al. (2019), Table 1. The map stores codes 0-4;
+# they are matched to the paper's five classes in order.
+SALINITY_CLASSES: dict[int, dict[str, str]] = {
+    0: {"name": "Non-saline", "ec": "<2", "plain": "Salt has little or no effect on most crops."},
+    1: {"name": "Slightly saline", "ec": "2–4", "plain": "Salt-sensitive crops may yield less."},
+    2: {"name": "Moderately saline", "ec": "4–8", "plain": "Many crops yield less."},
+    3: {"name": "Highly saline", "ec": "8–16", "plain": "Only salt-tolerant crops yield well."},
+    4: {"name": "Extremely saline", "ec": ">16", "plain": "Only a few very salt-tolerant crops grow."},
+}
+GLOSSARY: dict[str, str] = {
+    "macro F1": "A score from 0 to 1 for how well the model finds each class. Every class counts equally, so a "
+                "model cannot score well by ignoring rare ones.",
+    "ECe": "Electrical conductivity of water extracted from saturated soil, in decisiemens per metre (dS/m). "
+           "Higher means saltier.",
+    "SWIR": "Shortwave infrared: light just beyond what we can see. It responds to soil moisture and minerals. "
+            "Sentinel-2 measures it in bands B11 and B12.",
+    "NDSI_SWIR": "An index that compares the two shortwave-infrared bands: (B11 − B12) ÷ (B11 + B12).",
+    "bare-soil window": "1 March to 25 April, when most fields are bare and the soil itself is visible.",
+    "peak-canopy window": "1 July to 31 August, when crops are fullest and salt stress can show in the plants.",
+    "spatial block CV": "A fair test: the area is cut into blocks of about 5 km, and the model is tested only on "
+                        "blocks it did not train on. CV means cross-validation.",
+    "SHAP": "A method that measures how much each input pushes the model's predictions up or down.",
+}
+
+# ---------------------------------------------------------------------------
 # Paths (parametrised by root so tests can use a temp dir)
 # ---------------------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parents[1]

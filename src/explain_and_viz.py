@@ -356,6 +356,11 @@ def _verdict_badge(v):
     return f'<span class="sw-badge" style="background:{bg};color:{fg}">{icon} {text}</span>'
 
 
+def _class_text(v):
+    c = config.SALINITY_CLASSES.get(int(v)) if float(v).is_integer() else None
+    return f"Class {int(v)}: {c['name']} ({c['ec'].replace('<', '&lt;')} dS/m)" if c else f"{v}"
+
+
 def _panel_html(summary, preds, class_values, year_info):
     import html
     pm = summary["primary_metric"]
@@ -373,8 +378,7 @@ def _panel_html(summary, preds, class_values, year_info):
     yl, yi = year_info.get("salinity_reference_year", "?"), year_info.get("primary_s2_year", "?")
     legend_cls = "".join(
         f'<div class="sw-leg"><span class="sw-dot" style="background:{class_color(v, class_values)}"></span>'
-        f"Class {int(v)}{' (lowest code)' if v == min(class_values) else ''}"
-        f"{' (highest code)' if v == max(class_values) else ''}</div>" for v in class_values)
+        f"{_class_text(v)}</div>" for v in class_values)
     legend_err = "".join(
         f'<div class="sw-leg"><span class="sw-dot" style="background:{ERR_COLORS[e]}"></span>{ERR_LABELS[e]}</div>'
         for e in ("correct", "over", "under") if e in set(preds.error))
@@ -397,7 +401,7 @@ def _panel_html(summary, preds, class_values, year_info):
  Scores near the baseline mean little real skill — see the fact sheet.</p></section>
  <section><h2>Hypotheses</h2>{hyps}</section>
  <section><h2>Salinity class (map code)</h2>{legend_cls}
-  <p class="sw-note">Codes from Ivushkin et al. (2019); check the paper for each code's EC range.</p></section>
+  <p class="sw-note">Class names and ECe ranges: Ivushkin et al. (2019), Table 1.</p></section>
  <section><h2>Prediction error</h2>{legend_err}</section>
  <section><h2>Study boxes</h2>{boxes}</section>
  <section class="sw-note">Click any point for details. Switch layers at top right.

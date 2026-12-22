@@ -1,12 +1,13 @@
 """End-to-end smoke test on SYNTHETIC data in a temp dir (tests only)."""
 import json
+import re
 
 import numpy as np
 import pandas as pd
 import pytest
 
 from conftest import synthetic_samples
-from src import config, data_checks, explain_and_viz, reporting, train_eval
+from src import config, dashboard, data_checks, explain_and_viz, reporting, train_eval
 
 
 def _nonempty(p):
@@ -48,6 +49,17 @@ def test_classification_end_to_end(tmp_paths):
     summ = json.loads((o / "metrics_summary.json").read_text())
     assert summ["explainability"]["method"].startswith("SHAP")
     assert "<html" in (o / "saltwatch_map.html").read_text()[:500].lower()
+
+    # The dashboard must build with no 2026 imagery, preflight specs or borders on disk.
+    page = dashboard.write(tmp_paths).read_text()
+    assert "@@" not in page.split("<script>")[1] and 'id="change"' not in page
+    visible = re.sub(r"<(script|style)\b.*?</\1>", "", page, flags=re.S)
+    for raw in ("macro_f1", "-&gt;", "src/", "outputs/", "reports/", "{&quot;"):
+        assert raw not in visible, raw
+    data = json.loads(re.search(r'id="sw-data">(.*?)</script>', page, re.S)[1])
+    assert len(data["points"]["lat"]) == len(clean)
+    alone = dashboard.write_standalone(tmp_paths).read_text()
+    assert 'src="figures/' not in alone and "saltwatch_map.html" not in alone
 
 
 def test_regression_path(tmp_paths):

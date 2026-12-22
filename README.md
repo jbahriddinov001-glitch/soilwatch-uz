@@ -35,7 +35,7 @@ Exit codes: `0` success, `2` blocked (needs you: auth, project, dataset access),
 
 | path | what |
 |---|---|
-| **`outputs/dashboard.html`** | **start here: one page with results, hypotheses, map, figures** |
+| **`outputs/dashboard.html`** | **start here: interactive map, basins and change over time, plus the model audit** |
 | `reports/DATASET_AUDIT.md` | live dataset specs, coverage, temporal pairing |
 | `outputs/metrics_summary.json` | every metric, CI, paired test, hypothesis verdict |
 | `outputs/ablation_table.csv` | feature set × model × protocol table |
