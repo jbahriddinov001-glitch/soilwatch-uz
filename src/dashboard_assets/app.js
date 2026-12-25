@@ -316,6 +316,38 @@ try { mapApi = makeMap(); } catch (e) {
   var mv = $('#mapview'); mv.className = 'map fallback'; mv.textContent = ''; $('#maphint').hidden = true;
   mv.appendChild(el('b', '', 'The map could not start')); mv.appendChild(el('span', '', 'The basin buttons, statistics and CSV download still work.'));
 }
+/* ---- latest satellite conditions: live.json is refreshed by a GitHub Actions job in the website repo ---- */
+var LIVE = [['NDVI', 'Greenness (NDVI)'], ['SI1', 'Soil brightness (SI1)'], ['NDSI_SWIR', 'SWIR index (NDSI_SWIR)']];
+function day(iso, back) {
+  var d = new Date(iso.slice(0, 10) + 'T00:00:00Z'); if (back) d.setUTCDate(d.getUTCDate() - back);
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
+function liveTable(d) {
+  var box = $('#livebox'), t = el('table'), h = el('tr'), body = el('tbody'), head = el('thead'), scroll = el('div', 'scroll'), wrap = el('div', 'tbl');
+  var w = d.windows, span = function (x) { return day(x[0]) + ' to ' + day(x[1], 1); };
+  var cap = el('p', 'muted', 'Middle (median) value across cropland, ' + span(w.now) + '. In brackets: change from ' + span(w.before) + '.');
+  ['Basin'].concat(LIVE.map(function (i) { return i[1]; }), ['Latest clear image', 'Cropland seen']).forEach(function (x) { var c = el('th', '', x); c.scope = 'col'; h.appendChild(c); });
+  Object.keys(d.basins).forEach(function (b) {
+    var r = d.basins[b], tr = el('tr'), th = el('th', '', b.charAt(0).toUpperCase() + b.slice(1)); th.scope = 'row'; tr.appendChild(th);
+    LIVE.forEach(function (i) {
+      var v = r.values && r.values[i[0]], c = el('td', '', v ? v.now.toFixed(3).replace('-', '−') : 'Too cloudy');
+      if (v) c.appendChild(el('span', 'ci', '(' + signed(v.now - v.before) + ')'));
+      tr.appendChild(c);
+    });
+    tr.appendChild(el('td', '', r.latest_clear ? day(r.latest_clear) : 'None')); tr.appendChild(el('td', '', pct(r.share)));
+    body.appendChild(tr);
+  });
+  head.appendChild(h); t.appendChild(head); t.appendChild(body); scroll.appendChild(t); wrap.appendChild(scroll);
+  var when = new Date(d.checked).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tashkent' });
+  var old = (Date.now() - new Date(d.checked)) / 864e5, note = el('p', 'muted', 'Last checked ' + when + ' (Tashkent time). Checked about every 2 hours, but new images arrive only every few days. Cropland seen: fields with at least one view free of cloud and snow in both years.');
+  note.style.margin = '10px 0 0'; box.textContent = '';
+  if (old > 2) { var a = el('p', 'pill warn', 'These numbers are ' + Math.floor(old) + ' days old'); a.style.margin = '0 0 10px'; box.appendChild(a); }
+  t.setAttribute('aria-label', 'Latest satellite conditions by basin');
+  scroll.addEventListener('scroll', function () { fade(wrap); }, { passive: true });
+  box.appendChild(cap); box.appendChild(wrap); box.appendChild(note); fade(wrap);
+}
+if (/^https?:$/.test(location.protocol)) fetch('live.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(liveTable)
+  .catch(function (e) { console.error('SoilWatch live:', e); $('#livebox').firstElementChild.textContent = 'The latest satellite numbers could not load. Everything else on this page still works.'; });
 render();
 if (!goHash()) selectTab(tabs[0]);
 if (mapApi) mapApi.fit();

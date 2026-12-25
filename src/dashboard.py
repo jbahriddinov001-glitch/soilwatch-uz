@@ -360,7 +360,7 @@ def write(paths: Paths) -> object:
 
     def links(tab, items):
         return "".join(f'<a href="#{i}" data-tab="{tab}">{t}</a>' for i, t in items)
-    nav = (links("tab-explore", [("map", "Map"), ("classes", "Classes"), ("basins", "Basins")] + ([("change", "Change over time")] if change_html else []))
+    nav = (links("tab-explore", [("map", "Map"), ("live", "Latest satellite"), ("classes", "Classes"), ("basins", "Basins")] + ([("change", "Change over time")] if change_html else []))
            + links("tab-audit", [("results", "Results"), ("hyp", "Hypotheses"), ("tables", "Tables"), ("figures", "Figures"), ("limits", "Limitations"), ("methods", "Terms and data")]))
     tb = lambda k: _term(k)  # noqa: E731
     page = f"""<!DOCTYPE html>
@@ -392,6 +392,8 @@ if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?
 <div class="maplegend" id="maplegend"></div><p class="muted" id="mapstatus" role="status" hidden>The background map could not load. Points and borders are still shown.</p>
 <p class="muted" style="margin-top:8px">Select a point for details. {full_map}</p></div>
 <div class="card side" id="side" aria-live="polite"></div></div></section>
+<section id="live"><h2>Latest satellite conditions</h2><p class="lede"><b>This is not salinity.</b> It shows how the fields look from space now, compared with the same dates a year earlier. Weather, irrigation and crop choice can all change these numbers. The study results on this page do not use them.</p>
+<div class="card" id="livebox"><p class="muted" style="margin:0">These numbers load on the project website. They are not included in a saved copy of this page.</p></div></section>
 <section id="classes"><h2>What the salinity classes mean</h2><p class="lede">Salinity is measured by {_term('ECe', 'electrical conductivity (ECe)')}: saltier soil conducts electricity better. The ranges come from Table 1 of <a href="https://doi.org/10.1016/j.rse.2019.111260" target="_blank" rel="noopener noreferrer">Ivushkin et al. (2019)</a>, with map codes matched to its classes in order.</p>
 <div class="classes">{class_cards}</div></section>
 <section id="basins"><h2>How the basins compare</h2><p class="lede">Classes from the {ref_year} reference map at the sampled cropland points. {control_note}</p>
