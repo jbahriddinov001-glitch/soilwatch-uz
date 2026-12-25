@@ -354,8 +354,8 @@ def write(paths: Paths) -> object:
     notes = "".join(f"<li>{_sampling_note(f)}</li>" for f in s.get("fallbacks", [])) or "<li>Sampling ran as planned, with no exceptions.</li>"
     gloss = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in config.GLOSSARY.items())
     downloads = " ".join(f'<a class="btn" href="{f}" download>{esc(lab)}</a>' for f, lab, _ in DOWNLOADS if (paths.outputs / f).exists())
-    has_map = (paths.outputs / "saltwatch_map.html").exists()
-    full_map = '<a id="fullmap" href="saltwatch_map.html" target="_blank" rel="noopener noreferrer">Open the full-screen map ↗</a>' if has_map else ""
+    has_map = (paths.outputs / "soilwatch_map.html").exists()
+    full_map = '<a id="fullmap" href="soilwatch_map.html" target="_blank" rel="noopener noreferrer">Open the full-screen map ↗</a>' if has_map else ""
     verdict = ("clearly beats random guessing in none of" if not wins else f"clearly beats random guessing in {len(wins)} of")
 
     def links(tab, items):
@@ -365,12 +365,12 @@ def write(paths: Paths) -> object:
     tb = lambda k: _term(k)  # noqa: E731
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SaltWatch UZ: soil salinity in Uzbekistan</title><link rel="icon" href="data:,">
-<script>(function(){{var t=null;try{{t=localStorage.getItem('saltwatch-theme')}}catch(e){{}}
+<title>SoilWatch UZ: soil salinity in Uzbekistan</title><link rel="icon" href="data:,">
+<script>(function(){{var t=null;try{{t=localStorage.getItem('soilwatch-theme')}}catch(e){{}}
 if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}})()</script>
 <style>@@LEAFLET_CSS@@</style><style>@@APP_CSS@@</style></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="hero"><div class="wrap"><h1>SaltWatch UZ</h1>
+<header class="hero"><div class="wrap"><h1>SoilWatch UZ</h1>
 <p>Exploring soil salinity in Uzbekistan’s irrigated farmland, and testing whether satellite images can map it.</p>
 <dl class="meta"><div><dt>Sample points</dt><dd>{n:,}</dd></div><div><dt>Basins</dt><dd>{', '.join(b.capitalize() for b in names)}</dd></div>
 <div><dt>Salinity reference</dt><dd>{ref_year} global map, {label_scale} m</dd></div><div><dt>Satellite images</dt><dd>Sentinel-2, {img_year}, {config.EXPORT_SCALE_M} m</dd></div></dl></div></header>
@@ -451,7 +451,7 @@ def write_standalone(paths: Paths, dest=None):
         if (paths.outputs / f).exists():
             page = page.replace(f'href="{f}" download', f'href="{uri(paths.outputs / f, mime)}" download="{f}"')
     page = re.sub(r'<a id="fullmap".*?</a>', "", page)     # the separate map file does not travel along
-    out = Path(dest) if dest else paths.outputs / "SaltWatchUZ_dashboard.html"
+    out = Path(dest) if dest else paths.outputs / "SoilWatchUZ_dashboard.html"
     out.write_text(page, encoding="utf-8")
     print(f"[dashboard] standalone -> {out} ({out.stat().st_size / 1e6:.1f} MB)")
     return out

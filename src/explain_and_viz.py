@@ -155,7 +155,7 @@ def fig_study_areas(df, paths, previews):
             cb = fig.colorbar(sm, ax=ax, orientation="horizontal", fraction=0.05, pad=0.13)
             cb.set_label(unit, fontsize=7); cb.ax.tick_params(labelsize=6.5)
             cb.outline.set_visible(False)
-    fig.suptitle(f"SaltWatch UZ — study areas and Sentinel-2 {year} median composites",
+    fig.suptitle(f"SoilWatch UZ — study areas and Sentinel-2 {year} median composites",
                  x=0.06, y=0.945, ha="left", fontsize=15, fontweight="bold")
     fig.text(0.06, 0.925, "Rows B–C: cloud-masked with Cloud Score+ (cs_cdf ≥ 0.60), ESA WorldCover "
              "cropland only; white = masked (not cropland, or no clear image).", fontsize=9.5, color=TEXT2)
@@ -390,7 +390,7 @@ def _panel_html(summary, preds, class_values, year_info):
         for k, h in summary["hypotheses"].items())
     return f"""
 <div class="sw-panel" id="swPanel">
- <header><h1>SaltWatch UZ</h1>
+ <header><h1>SoilWatch UZ</h1>
   <div class="sub">Sentinel-2 soil-salinity classification in irrigated cropland of Uzbekistan</div></header>
  <section><h2>Key results · {summary['mode']} run</h2><div class="sw-kpis">
   <div class="sw-kpi"><b>{n:,}</b><span>real sample points</span></div>
@@ -509,11 +509,11 @@ window.addEventListener('load', function() {{
   map.fitBounds([[{UZ_LIMITS[2]}, {UZ_LIMITS[0]}], [{UZ_LIMITS[3]}, {UZ_LIMITS[1]}]],
                 {{paddingTopLeft: [panelOpen ? 350 : 10, 10], paddingBottomRight: [10, 10]}});
 }});"""
-    m.get_root().header.add_child(Element(MAP_CSS + "<title>SaltWatch UZ — interactive map</title>"))
+    m.get_root().header.add_child(Element(MAP_CSS + "<title>SoilWatch UZ — interactive map</title>"))
     if summary:
         m.get_root().html.add_child(Element(_panel_html(summary, preds, values, year_info or {})))
     m.get_root().script.add_child(Element(js))
-    out = paths.outputs / "saltwatch_map.html"
+    out = paths.outputs / "soilwatch_map.html"
     m.save(str(out))
     print(f"[viz] {out}")
     return out

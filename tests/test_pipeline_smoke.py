@@ -31,7 +31,7 @@ def test_classification_end_to_end(tmp_paths):
     reporting.write_reports(tmp_paths)
 
     o = tmp_paths.outputs
-    for f in ("metrics_summary.json", "ablation_table.csv", "saltwatch_map.html",
+    for f in ("metrics_summary.json", "ablation_table.csv", "soilwatch_map.html",
               "predictions_best_model.csv"):
         _nonempty(o / f)
     for f in ("01_study_areas_and_composites", "02_leakage_vs_blockcv_vs_transfer",
@@ -48,7 +48,7 @@ def test_classification_end_to_end(tmp_paths):
     assert set(table.feature_set) == set(config.feature_sets())
     summ = json.loads((o / "metrics_summary.json").read_text())
     assert summ["explainability"]["method"].startswith("SHAP")
-    assert "<html" in (o / "saltwatch_map.html").read_text()[:500].lower()
+    assert "<html" in (o / "soilwatch_map.html").read_text()[:500].lower()
 
     # The dashboard must build with no 2026 imagery, preflight specs or borders on disk.
     page = dashboard.write(tmp_paths).read_text()
@@ -59,7 +59,7 @@ def test_classification_end_to_end(tmp_paths):
     data = json.loads(re.search(r'id="sw-data">(.*?)</script>', page, re.S)[1])
     assert len(data["points"]["lat"]) == len(clean)
     alone = dashboard.write_standalone(tmp_paths).read_text()
-    assert 'src="figures/' not in alone and "saltwatch_map.html" not in alone
+    assert 'src="figures/' not in alone and "soilwatch_map.html" not in alone
 
 
 def test_regression_path(tmp_paths):

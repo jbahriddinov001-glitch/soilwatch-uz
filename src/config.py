@@ -1,4 +1,4 @@
-"""Central configuration for SaltWatch UZ.
+"""Central configuration for SoilWatch UZ.
 
 Every tunable constant lives here so that methodological choices are visible
 in one place. Nothing in this file is a result: it only describes *how* the

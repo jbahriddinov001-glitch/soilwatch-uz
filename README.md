@@ -1,4 +1,4 @@
-# SaltWatch UZ
+# SoilWatch UZ
 
 Multi-seasonal Sentinel-2 soil-salinity classification and cross-basin transferability in
 irrigated farmland of Uzbekistan (Syrdarya, Khorezm, Samarkand). RSEF 2027, Earth and
@@ -10,7 +10,7 @@ samples. See `reports/RESULTS_FACT_SHEET.md` for the limitations.
 ## Setup (from a clean checkout)
 
 ```bash
-cd saltwatch-uz
+cd soilwatch-uz
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # exact transitive lock: requirements-lock.txt
 earthengine authenticate                 # or: earthengine authenticate --auth_mode=notebook
@@ -40,7 +40,7 @@ Exit codes: `0` success, `2` blocked (needs you: auth, project, dataset access),
 | `outputs/metrics_summary.json` | every metric, CI, paired test, hypothesis verdict |
 | `outputs/ablation_table.csv` | feature set × model × protocol table |
 | `outputs/figures/01..06_*.png` | 300-DPI figures |
-| `outputs/saltwatch_map.html` | interactive map (open in a browser) |
+| `outputs/soilwatch_map.html` | interactive map (open in a browser) |
 | `outputs/models/*.joblib` | best model trained on Syrdarya / Khorezm |
 | `reports/RESULTS_FACT_SHEET.md` | numbers + hypothesis outcomes + citations |
 | `reports/STUDY_GUIDE.md` | walkthrough + judge Q&A |

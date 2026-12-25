@@ -1,4 +1,4 @@
-# AI USAGE LOG — SaltWatch UZ
+# AI USAGE LOG — SoilWatch UZ
 
 Assistant: Claude Code (Anthropic, model Claude Opus 5.5). The student supplied the full project
 specification (research questions, datasets, study boxes, windows, indices, protocols, hypotheses).

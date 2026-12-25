@@ -14,7 +14,7 @@ function signed(x) { return (x < 0 ? '−' : '+') + Math.abs(x).toFixed(3); }
 var themeBtn = $('#theme'), themeHooks = [];
 function setTheme(t, save) {
   root.setAttribute('data-theme', t);
-  if (save) try { localStorage.setItem('saltwatch-theme', t); } catch (e) { /* storage blocked */ }
+  if (save) try { localStorage.setItem('soilwatch-theme', t); } catch (e) { /* storage blocked */ }
   var next = t === 'dark' ? 'light' : 'dark';
   themeBtn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
   themeBtn.firstElementChild.textContent = t === 'dark' ? '☀' : '☾';
@@ -23,7 +23,7 @@ function setTheme(t, save) {
 }
 themeBtn.addEventListener('click', function () { setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-  var saved = null; try { saved = localStorage.getItem('saltwatch-theme'); } catch (x) { /* ignore */ }
+  var saved = null; try { saved = localStorage.getItem('soilwatch-theme'); } catch (x) { /* ignore */ }
   if (!saved) setTheme(e.matches ? 'dark' : 'light');
 });
 setTheme(root.getAttribute('data-theme') || 'light');
@@ -247,7 +247,7 @@ $('#csv').addEventListener('click', function () {
     });
   });
   var text = out.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
-  var a = el('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv' })); a.download = 'saltwatch_summary_' + state.basin + '.csv';
+  var a = el('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv' })); a.download = 'soilwatch_summary_' + state.basin + '.csv';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
 });
 
@@ -312,7 +312,7 @@ function makeMap() {
   return { paint: paint, fit: fit, base: base, resize: function () { if (box.offsetWidth) { m.invalidateSize(); } } };
 }
 try { mapApi = makeMap(); } catch (e) {
-  console.error('SaltWatch map:', e);
+  console.error('SoilWatch map:', e);
   var mv = $('#mapview'); mv.className = 'map fallback'; mv.textContent = ''; $('#maphint').hidden = true;
   mv.appendChild(el('b', '', 'The map could not start')); mv.appendChild(el('span', '', 'The basin buttons, statistics and CSV download still work.'));
 }

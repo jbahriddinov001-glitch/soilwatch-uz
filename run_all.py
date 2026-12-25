@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""SaltWatch UZ orchestrator.
+"""SoilWatch UZ orchestrator.
 
   python run_all.py --mode preflight   # authenticate + inspect datasets -> DATASET_AUDIT.md
   python run_all.py --mode pilot       # 100 points/basin end to end

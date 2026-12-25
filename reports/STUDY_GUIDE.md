@@ -1,4 +1,4 @@
-# STUDY GUIDE — SaltWatch UZ
+# STUDY GUIDE — SoilWatch UZ
 
 A plain-English walkthrough so you can explain every part of the project yourself. Numbers in the Q&A are pulled from the latest run; if a number says 'not computed yet', the real-data pipeline has not finished.
 
